@@ -1,13 +1,13 @@
 # INCIDENTS — the incident log
 
-**Gate:** this is an incident log to assist with analysis. Its entries
-are evidence presented, not yet verified — they are not canonical fact.
+**Gate:** this is an incident log to assist with analysis. Its entries are
+evidence pending analysis; the analysis is a separate, later step.
 
 Template:
 
     ### <date> — <short title>
 
-    **What happened:** <a brief record of what happened>
+    **What happened:** <what happened>
 
     **Suspicion:** <error face / corruption face>
 

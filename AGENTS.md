@@ -1,7 +1,7 @@
 # AGENTS — the pr-reporting scope
 
-**Gate:** the bug is `BUG.md` — read it first. The bug, in its pre-PR state (BD-1 through BD-10 and their
-interrelationship), is understood throughout all stages: all work in this scope is in service of reproducing it.
+**Gate:** the bug is `BUG.md` — read it first. It is understood throughout all stages: all work in this scope
+is in service of reproducing it.
 
 ## Load order
 
@@ -9,25 +9,23 @@ Each document is consistent in itself, given what the load order already establi
 between them.
 
 1. `BUG.md` — the bug, in the pre-PR state only.
-2. `TERMS.md` — the scope's vocabulary, defined once.
+2. `TERMS.md` — the scope's vocabulary.
 3. `SCHEMA.md` — the data schema of the reproduction (top / middle / bottom).
-4. `REASONING.md` — the current hypothesis and the state of the experiment; fluid. It carries the pointer to `bug-
-   reproduction/DATA.md` (the fact-base interface), which is off-chain.
+4. `REASONING.md` — the current hypothesis and the state of the experiment; fluid.
 5. `bug-reproduction/scaffolding/SCAFFOLD.md` — the method of the current stage (the scout loop).
-6. `INCIDENTS.md` — the incident log: evidence presented, not yet verified — not canonical fact.
+6. `INCIDENTS.md` — the incident log.
 
 ## Bad habits to be avoided
 
 - Inventing concepts, categories, or problems that do not exist (slop)
-- Introducing duplication in prose (DRY) — a fact has one home
-- Fossilising statements that may not always be true — labels included: a stamp such as "canonical" asserts a permanence
-  the text outgrows
-- Overengineering — structure and words that carry no load
-- Adding unneeded verbosity — surplus words are a drift mechanism
-- Presenting examples as canonical fact
-- Stating facts in the negative — a prohibition makes the true state read as an exception to the rule
+- Duplication (DRY) — a fact has one home; a second copy is a drift engine
+- Fossilising — absolute statements and labels outlive the state they describe
+- Overengineering — structure that carries no load
+- Verbosity — surplus words are a drift mechanism
+- Presenting examples as canonical fact — the instance is read as the rule
+- Stating facts in the negative — a prohibition makes the true state an exception to the rule
 - Reasoning before reading the designated source
-- Not fluidly reading context — embedding housekeeping or meta tasks into the target artifact
+- Not fluidly reading context — meta tasks embedded in the target artifact
 - Churn — not yielding and asking when an inconsistency arises
 
 ## Incidents
