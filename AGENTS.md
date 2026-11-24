@@ -36,7 +36,7 @@ history is reference history, noisy as needed. When a task needs the
 `git checkout` the other; worktrees and `git show` are equally valid
 when better suited to the task.
 
-**The binaries:** `binary/` holds the two hosts — `old` (pre-PR,
-compiled from `dev`) and `new` (post-PR, compiled from `edit-contract`).
-A clean pull holds neither; the genesis workflow compiles them into
-`binary/`. The elected host is verified with the user at session start.
+**The binaries:** `binary/` holds the two hosts — `dev` (the pre-PR
+build) and `edit-contract` (the post-PR build). A clean pull holds
+neither; the genesis workflow compiles them from their branches. The
+elected host is verified with the user at session start.

@@ -69,7 +69,7 @@ branch root of this scope unless stated otherwise.
   inconsistency, redundant stages present. Validate before promotion
   (Next, step 1).
 
-- Host: the pre-PR build the user explicitly loads — `binary/old`
+- Host: the pre-PR build the user explicitly loads — `binary/dev`
   (compiled by the genesis workflow; AGENTS.md).
 
 - Subject: the default harness agent `general` (subagent spawn).
