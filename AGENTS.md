@@ -22,6 +22,19 @@ relationship between them.
 6. `INCIDENTS.md` — the incident log: evidence presented, not yet
    verified — not canonical fact.
 
+## Bad habits to be avoided
+
+- Inventing concepts, categories, or problems that do not exist (slop)
+- Introducing duplication in prose (DRY) — a fact has one home
+- Fossilising statements that may not always be true
+- Overengineering — structure and words that carry no load
+- Adding unneeded verbosity — surplus words are a drift mechanism
+- Presenting examples as canonical fact
+- Stating facts in the negative — a prohibition makes the true state read as an exception to the rule
+- Reasoning before reading the designated source
+- Churn — not yielding and asking when an inconsistency arises
+- Pushing without explicit instruction — commit is free, push is explicit
+
 **The record:** `BUILD.md` (this directory) — the record of the NOW
 state; the sanity check on what happened.
 
