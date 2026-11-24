@@ -5,8 +5,7 @@
 Fact base for the study. Current stage: the scout stage — the candidate
 net over the live trace DB and the report channel that carries each
 scout's findings. The composition-event stage (per-event statistics over
-edit calls) is UNWIRED for the scout stage; its query definitions are
-stubs, re-derived when that stage returns.
+edit calls) is UNWIRED for the scout stage.
 
 # The database
 
@@ -96,23 +95,3 @@ Note line:
 `{"note": "section", "text": "..."}` — the judgment section comes first
 (the report opens with the mandate's judgment).
 
-# Data (composition-event stage — STUB)
-
-The named queries below are the only interface of the composition-event
-stage. They return statistics, never bytes. Cite Q<n> + date. The SQL is
-re-derived with the stage:
-
-- Q1 mode profile (per-mode volume + span shape; document sizing)
-- Q2 shape histogram (the center of gravity: what the subject composed, per mode)
-- Q3 recovery surface (error events: echo presence/size/anchor, context)
-- Q4 shape reliability (over a sent shape: matched vs passed; the interior fact)
-- Q5 prompt boundary (which prompt attributes let the shape through)
-- Q6 file contrast (the document's byte spec: what the file held, per mode)
-- Q7 census (the population, appendable — cite with date)
-- Q8 regime composition (class mix by session edit count)
-- Q9 growth (population appendability check)
-- Q10 session roster (sids are pure backreferences; title from session_v2)
-- Q11 reasoning coverage (the cause channel, per event class)
-- Q12 fingerprint (the tool's vocabulary in the reasoning around an event;
-    the strong tier = the noMatch error sentence only; the semantic
-    diagnosis layer is a judgment fetch, not a stored flag)

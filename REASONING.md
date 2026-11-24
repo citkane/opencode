@@ -13,10 +13,9 @@
   prompt phrasing) is a leading candidate to be improved against DATA, not a requirement. Where something is actually
   tested, state it as such; where it is only a guess, leave it readable as one.
 
-- **Numbers trace.** Every count or figure in this document traces to a
-  cited Q# query or to its promotion entry in BUILD (which records the
-  measured properties). An untraced number is a stale artifact —
-  re-derive it or remove it.
+- **Numbers trace.** Every count or figure in this document traces to
+  its promotion entry in BUILD (which records the measured properties).
+  An untraced number is a stale artifact — re-derive it or remove it.
 
 - **Control.** The user retains full manual control. The model improves this document ONLY on the user's explicit
   instruction; one improvement completes in one turn, then yield. The instruction is not a pinned state — it never
@@ -203,9 +202,6 @@ The task verb determines the composition mechanic a sentence invokes.
 
 - **Interface.** DATA.md (the scout stage) — the fact base (`data.sqlite`, `mine.out`), the clue net, the mine, the
   field, the report channel, the verification into instances. It returns statistics, never bytes.
-
-- **The composition-event stage's named queries (Q1–Q12) are stubs** until that stage returns; they re-derive with
-  it. Cite Q<n> + date when they are live.
 
 - **Judgment.** The scout's context judgment marks (the hypothesis); the director verifies against the trace DB (the
   whole); the accepted row is the fact, the mark stays a hypothesis. Verdicts are recorded here, never written back

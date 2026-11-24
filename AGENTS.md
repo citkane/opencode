@@ -44,6 +44,6 @@ A clean pull holds neither; the genesis workflow compiles them into
 **The user directory:** `~/.opencode/plan/opencode/edit-contract/` — the
 top-level coordination, outside this scope's load order. `PLAN.md` — the
 coordinator of the whole process. `BUILD.md` — the record of the PR
-work (the predecessor of this scope's `BUILD.md`). `queries.md`, `RULES.md` — user-domain documents.
+work (the predecessor of this scope's `BUILD.md`). `RULES.md` — user-domain document.
 
 **Bottom tier:** read `RULES.md` in the user directory.
