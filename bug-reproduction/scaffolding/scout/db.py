@@ -1,7 +1,5 @@
 #!/usr/bin/env python3
-"""db.py — the shared database (data.sqlite), persistent by design.
-
-The file is born at genesis.
+"""db.py — the shared database (data.sqlite). See DATA.md.
 """
 import os
 import sqlite3
