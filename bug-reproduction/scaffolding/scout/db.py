@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
 """db.py — the shared database (data.sqlite), persistent by design.
 
-The file is born at genesis (schema only) and persists; a mine
-rebuilds only cand / cand_clue, and the net state (clue / trashcan)
-and the report channel (mandate / fieldkey / report / report_note)
-survive every mine.
+The file is born at genesis.
 """
 import os
 import sqlite3
