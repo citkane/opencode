@@ -5,9 +5,10 @@ state (BD-1 through BD-10 and their interrelationship), is understood
 throughout all stages: all work in this scope is in service of
 reproducing it.
 
-**Load order (canonical):** each document is consistent in itself, given
-what the load order already established; the order carries the
-relationship between them.
+## Load order
+
+Each document is consistent in itself, given what the load order
+already established; the order carries the relationship between them.
 
 1. `BUG.md` — the bug, in the pre-PR state only.
 2. `TERMS.md` — the scope's vocabulary, defined once.
@@ -26,7 +27,7 @@ relationship between them.
 
 - Inventing concepts, categories, or problems that do not exist (slop)
 - Introducing duplication in prose (DRY) — a fact has one home
-- Fossilising statements that may not always be true
+- Fossilising statements that may not always be true — labels included: a stamp such as "canonical" asserts a permanence the text outgrows
 - Overengineering — structure and words that carry no load
 - Adding unneeded verbosity — surplus words are a drift mechanism
 - Presenting examples as canonical fact
