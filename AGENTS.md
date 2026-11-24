@@ -27,8 +27,8 @@ between them.
 - Presenting examples as canonical fact
 - Stating facts in the negative — a prohibition makes the true state read as an exception to the rule
 - Reasoning before reading the designated source
+- Not fluidly reading context — embedding housekeeping or meta tasks into the target artifact
 - Churn — not yielding and asking when an inconsistency arises
-- Pushing without explicit instruction — commit is free, push is explicit
 
 ## Incidents
 
@@ -55,16 +55,23 @@ The task is only to write the incident report in `INCIDENTS.md`:
 
     **Reconstruction:** date/time, session id, branch + git hashes, trace DB location, host binary
 
-**The record:** `BUILD.md` (this directory) — the record of the NOW state; the sanity check on what happened.
+## Record
 
-**The branches (this repo):** `dev` — the pre-PR source. `edit-contract` — the PR work (the fix), committed `29b11c0b98`
-and pushed to origin. `git show <branch>:<path>` is the source linkage to them (e.g. the pre-PR edit tool: `git show
-dev:packages/core/src/tool/plugin/edit.ts`). This branch (`pr-reporting`) is the standalone record and reference point
-of the reproduction scope — it is not a merge candidate; its history is reference history, noisy as needed. When a task
-needs the `dev` or `edit-contract` tree: commit on this branch first, then `git checkout` the other; worktrees and `git
-show` are equally valid when better suited to the task.
+`BUILD.md` (this directory).
 
-**The binaries:** `binary/` holds the two hosts — `opencode_<version>_old` (the pre-PR build, built from `dev`) and
-`opencode_<version>_new` (the post-PR build, built from `edit-contract`). A clean pull holds neither; the genesis
-workflow builds them with bun (`mise.toml` at the branch root pins the toolchain). The elected host is verified with the
-user at session start.
+## Branches
+
+`dev` — the pre-PR source. `edit-contract` — the PR work (the fix), committed `29b11c0b98`, pushed to origin.
+`git show <branch>:<path>` is the source linkage to them (e.g. the pre-PR edit tool:
+`git show dev:packages/core/src/tool/plugin/edit.ts`). This branch (`pr-reporting`) is
+the standalone record and reference point of the reproduction scope — it is not a merge candidate; its
+history is reference history, noisy as needed. When a task needs the `dev` or `edit-contract` tree:
+commit on this branch first, then `git checkout` the other; worktrees and `git show` are equally
+valid when better suited to the task. Pushing is strictly a user-initiated action.
+
+## Binaries
+
+`binary/` holds the two hosts — `opencode_<version>_old` (the pre-PR build, built from `dev`) and
+`opencode_<version>_new` (the post-PR build, built from `edit-contract`). A clean pull holds neither; the
+genesis workflow builds them with bun (`mise.toml` at the branch root pins the toolchain). The elected
+host is verified with the user at session start.
