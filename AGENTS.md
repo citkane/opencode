@@ -16,8 +16,10 @@ between them.
 6. `INCIDENTS.md` — the incident log.
 
 ## The fallacy of composition
-"the fallacy" is a trigger term to come back to this section and ponder the fallacy of composition in context of the scope.
-It is a mechanism for the user to change the thinking mode of the model to suite the nature of the problem in the given scope.
+"the fallacy" is a trigger term to come back to this section and ponder the fallacy of composition in context of
+the scope.
+It is a mechanism for the user to change the thinking mode of the model to suite the nature of the problem in the
+given scope.
 
 The general pattern to match is "[verb] the fallacy [scope]" eg. consider the fallacy in relation to [task]
 A simple "consider the fallacy" will apply to the current contextual scope.
@@ -67,8 +69,9 @@ The task is only to write the incident report in `INCIDENTS.md`, using the templ
 the standalone record and reference point of the reproduction scope — it is not a merge candidate; its
 history is reference history, noisy as needed. When a task needs the `dev` or `edit-contract` tree:
 commit on this branch first, then `git checkout` the other; worktrees and `git show` are equally
-valid when better suited to the task. Pushing is strictly a user-initiated action. Commit at the
-boundary of a directed task, not per edit — the history is the record.
+valid when better suited to the task. Pushing is strictly a user-initiated action.
+Commit at the boundary of a directed task, not per edit — the boundary is judged: a completed
+housekeeping sequence, a change of subject in focus. The history is the record.
 
 ## Binaries
 
