@@ -32,15 +32,28 @@ between them.
 
 ## Incidents
 
-The work in this scope runs on the pre-PR host: the bug is live in the
-harness, and its surfaces (reads, rendered output, instruction
-reloads) are lies when the bug is in play. When the work confuses on
-its own read-outs — an edit resolution that will not settle, a reload
-that disagrees with disk, a state that cannot be verified — the
-procedure is: write an entry to `INCIDENTS.md` (what happened, the
-suspicion, the reconstruction: date/time, session id, git hashes, DB
-location) and yield. Bytes observed during the incident are not
-evidence; the analysis is a separate, later step.
+The bug is present on the running harness, so incidents must be reported for later analysis.
+
+Before each yield, evaluate: "Did I perform an edit since the user's last prompt?" "Did a tool error
+occur while editing?" "Was I confused during editing?"
+
+Two faces to look for:
+
+- Error face: an obvious tool error, and/or a fallback to shell tools.
+- Corruption face: confusion, and/or a fallback to shell tools. Caveat: the bug blurs the
+  harness's own surfaces (reads, rendered output, reloads), so the corruption face is the one a
+  victim cannot confirm from its own eyes — the confusion is the signal; bytes read during the
+  incident are not evidence.
+
+The task is only to write the incident report in `INCIDENTS.md`:
+
+    ## <date> — <short title>
+
+    **What happened:** <a brief record of what happened>
+
+    **Suspicion:** <error face / corruption face>
+
+    **Reconstruction:** date/time, session id, branch + git hashes, trace DB location, host binary
 
 **The record:** `BUILD.md` (this directory) — the record of the NOW state; the sanity check on what happened.
 
