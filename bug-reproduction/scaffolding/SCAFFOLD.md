@@ -1,7 +1,8 @@
 # SCAFFOLD — the scout stage (edit-contract / P13)
 
 The loop's state — cursor, tallies, outcomes — derives from the
-database (the state of its tables).
+database (the state of its tables). data.sqlite is born at genesis
+(schema only).
 
 ## Purpose (absolute)
 

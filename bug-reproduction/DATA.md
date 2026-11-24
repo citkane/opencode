@@ -1,8 +1,8 @@
-# DATA — the source of truth for REASONING
+# DATA — the database API
 
 ## The database
 
-`data.sqlite` (this directory) — born at genesis.
+`data.sqlite` (this directory).
 
 | table | owner | content |
 |---|---|---|
