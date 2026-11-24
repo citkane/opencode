@@ -40,10 +40,3 @@ when better suited to the task.
 compiled from `dev`) and `new` (post-PR, compiled from `edit-contract`).
 A clean pull holds neither; the genesis workflow compiles them into
 `binary/`. The elected host is verified with the user at session start.
-
-**The user directory:** `~/.opencode/plan/opencode/edit-contract/` — the
-top-level coordination, outside this scope's load order. `PLAN.md` — the
-coordinator of the whole process. `BUILD.md` — the record of the PR
-work (the predecessor of this scope's `BUILD.md`). `RULES.md` — user-domain document.
-
-**Bottom tier:** read `RULES.md` in the user directory.

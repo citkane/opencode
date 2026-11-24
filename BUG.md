@@ -4,9 +4,6 @@ The object of the study, in the pre-PR state only. Every stage of the
 reproduction reads this before anything else: the bug is what the corpus
 reproduces, and no stage's work is meaningful without it.
 
-Provenance: copied verbatim from PLAN.md (§Bug definition). PLAN.md remains
-the audit source of record; this file is the load-bearing copy.
-
 ---
 
 **Scope.** The bug is a complex interrelationship between a number of catalysts

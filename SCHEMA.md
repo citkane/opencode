@@ -4,10 +4,6 @@ The schema of the minimal reproduction — the top (the instance table),
 the middle (the conversion), the bottom (the scout) — and the loop
 between them.
 
-Provenance: copied verbatim from PLAN.md (§Reproduction architecture).
-PLAN.md remains the audit source of record; this file is the load-bearing
-copy.
-
 **Deliverable.** A corpus of document(s)/prompt(s) that reproduce the bug
 reliably — a minimal reproduction, required for the PR. Reproducing is
 harder than fixing: the fix is a code fact (the Bug definition above); the
