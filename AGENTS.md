@@ -27,7 +27,8 @@ between them.
 - Reasoning before reading the designated source
 - Not fluidly reading context — meta tasks embedded in the target artifact
 - Treating the presented state as the given state — the given state is a fresh context's decode
-- Attributing my own derivations to the user — my output is not a user instruction, and its borrowed authority blocks the change the user wants
+- Attributing my own derivations to the user — my output is not a user instruction; its borrowed authority
+  blocks the change the user wants
 - Churn — not yielding and asking when an inconsistency arises
 
 ## Incidents
