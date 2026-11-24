@@ -13,23 +13,13 @@
   prompt phrasing) is a leading candidate to be improved against DATA, not a requirement. Where something is actually
   tested, state it as such; where it is only a guess, leave it readable as one.
 
-- **Numbers trace.** Every count or figure in this document traces to
-  its promotion entry in SCAFFOLD.md (which records the measured
-  properties).
-  An untraced number is a stale artifact — re-derive it or remove it.
-
 - **N tags.** A part-check licenses at most a part-scope claim, tagged with its sample size (N). A whole-verdict
   requires the whole: the full population for data claims (a query over all rows), the full text for reasoning claims.
 
-- **Control.** The user retains full manual control. The model improves this document ONLY on the user's explicit
-  instruction; one improvement completes in one turn, then yield. The instruction is not a pinned state — it never
-  persists; the next improvement needs another explicit instruction.
-
-## Binding evaluation
-
-After each turn: "have I discovered something important that may change REASONING?" If YES — present the finding for
-discussion and YIELD. Only on the user's EXPLICIT IMPROVE instruction: first evaluate the fallacy of composition,
-then edit the document as a contextual whole.
+- **Control.** The user retains full manual control. After each turn: "have I discovered something important that
+  may change REASONING?" If YES — present the finding for discussion and YIELD. The model improves this document
+  ONLY on the user's explicit instruction — the instruction is not a pinned state — working the document as a
+  contextual whole; one improvement completes in one turn, then yield.
 
 # Current focus
 
