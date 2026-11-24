@@ -34,9 +34,9 @@ DEFINITION:
   steer the next scout.
 - The DECISION (clue edit, mandate) is mine, on the report + miner state
   + fresh diff.
-- The focused scouts (template: scout_offby.py) ride inside the focus
-  rounds (R4–10): the strongest-signal clues, clue-neighborhood first,
-  whole part only on ambiguity.
+- The focused scouts ride inside the focus rounds (R4–10): the
+  strongest-signal clues, clue-neighborhood first, whole part only on
+  ambiguity.
 
 ## Directives
 
