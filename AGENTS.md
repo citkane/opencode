@@ -26,6 +26,7 @@ between them.
 - Stating facts in the negative — a prohibition makes the true state an exception to the rule
 - Reasoning before reading the designated source
 - Not fluidly reading context — meta tasks embedded in the target artifact
+- Treating the presented state as the given state — the given state is a fresh context's decode
 - Churn — not yielding and asking when an inconsistency arises
 
 ## Incidents
