@@ -112,8 +112,8 @@ R4 draws.
   verify.py accepts the verified rows into instances; the round's
   summary rides in a director note. It produces: proof of the
   foundational mechanism (both faces real, at measurable rate); the
-  top table's first rows (the top table is populated from R1 and
-  grows every round); the middle conversion's face-derivation
+  load's first rows (the load is populated from R1 and
+  grows every round); the transform's face-derivation
   rehearsed by hand on real parts; the first evidence for the gate.
   Rates are window-scope (N-tagged); the verified instances are
   whole-scope facts.
@@ -160,7 +160,7 @@ R4 draws.
   evidence-defined.
 - THE POOL: the director's division of the WHOLE, held in this file.
   The division is made as a consideration of what comes after the
-  scout — the categories that will align to the top table's columns,
+  scout — the categories that will align to the load's columns,
   the reproduction materials. At genesis it is an ASSUMPTION: the
   director's best inference from the task, the harness (opencode), and
   the bug (BUG.md). It is fluid: per report, the director discards
@@ -192,7 +192,7 @@ R4 draws.
   hidden patterns — the paradox — stay outside it forever); disproven
   priors contaminate later fields; the loop degenerates from
   hypothesis-refinement to list-execution; the stop rule breaks
-  (list-empty ≠ whole-covered). End state: the top table is a table of
+  (list-empty ≠ whole-covered). End state: the load is a table of
   genesis assumptions, not of the corpus.
 - WILDCARD PROMOTION: a WILDCARD (generic) clue is a SEED. The scout
   FINDS specific instances; each instance is PROMOTED to its own

@@ -28,7 +28,7 @@ out of it. The loop is SCAFFOLD.md's (the net, the mine, the field, the report, 
 cursor is the database. The reproduction needs the ARC — the ordered sequence user turn → reasoning → edit event →
 tail; the trace DB holds every arc; it does not index them. The scout's clue net is the disposable pre-filter that
 finds candidate reasoning parts cheaply; the director verifies the marks against the trace DB; the verified rows grow
-the top (the instance table).
+the load (the instance table).
 
 **The held vehicle (construction state at hold; its population-derived content re-derives on the new data).**
 

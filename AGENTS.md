@@ -16,10 +16,9 @@ between them.
 6. `INCIDENTS.md` — the incident log.
 
 ## The fallacy of composition
-"the fallacy" is a trigger term to come back to this section and ponder the fallacy of composition in context of
-the scope.
-It is a mechanism for the user to change the thinking mode of the model to suite the nature of the problem in the
-given scope.
+
+"the fallacy" is a trigger term to come back to this section and ponder the fallacy of composition in context of the scope.
+It is a mechanism for the user to change the thinking mode of the model to suite the nature of the problem in the given scope.
 
 The general pattern to match is "[verb] the fallacy [scope]" eg. consider the fallacy in relation to [task]
 A simple "consider the fallacy" will apply to the current contextual scope.
@@ -44,20 +43,17 @@ This is different to a statement form, eg "[subject] is a fallacy" or "fallacy: 
 
 The bug is present on the running harness, so incidents must be reported for later analysis.
 
-Before a task that will edit a document, copy the target to /tmp, date-time stamped; the analysis then
-has the pre-edit bytes.
-
 Before each yield, evaluate: "Did I perform an edit since the user's last prompt?" "Did a tool error
 occur while editing?" "Was I confused during editing?"
+
+BEWARE: the bug blurs the harness's own surfaces (reads, rendered output, reloads), so the corruption
+face is the one that the model sees and believes — the confusion is the signal; bytes read during
+the incident are not evidence. ONLY bytes read using shell tools can be trusted.
 
 Two faces to look for:
 
 - Error face: an obvious tool error, and/or a fallback to shell tools.
-- Corruption face: confusion, and/or a fallback to shell tools. Caveat: the bug blurs the
-  harness's own surfaces (reads, rendered output, reloads), so the corruption face is the one a
-  victim cannot confirm from its own eyes — the confusion is the signal; bytes read during the
-  incident are not evidence.
-
+- Corruption face: confusion, and/or a fallback to shell tools. 
 The task is only to write the incident report in `INCIDENTS.md`, using the template there.
 
 ## Record
@@ -73,8 +69,6 @@ the standalone record and reference point of the reproduction scope — it is no
 history is reference history, noisy as needed. When a task needs the `dev` or `edit-contract` tree:
 commit on this branch first, then `git checkout` the other; worktrees and `git show` are equally
 valid when better suited to the task. Pushing is strictly a user-initiated action.
-Commit at the boundary of a directed task, not per edit — the boundary is judged: a completed
-housekeeping sequence, a change of subject in focus. The history is the record.
 
 ## Binaries
 

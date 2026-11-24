@@ -14,7 +14,7 @@
 | `fieldkey` | field.py | the [n] -> ptr hinge per scout; director-only |
 | `report` | report.py | one row per examined part: key, ptr, cls, label, reason, quote |
 | `report_note` | report.py | the report's prose sections (scout and director notes) |
-| `instances` | verify.py | the verified seed: key, ptr, face (error / corruption), note. The top table's population |
+| `instances` | verify.py | the verified seed: key, ptr, face (error / corruption), note. The load's population |
 
 ## Methodology
 

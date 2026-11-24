@@ -1,7 +1,7 @@
-# SCHEMA — the data schema of the reproduction (top / middle / bottom)
+# SCHEMA — the ETL data pipeline of the reproduction
 
-The schema of the minimal reproduction — the top (the instance table),
-the middle (the conversion), the bottom (the scout) — and the loop
+The ETL data pipeline of the minimal reproduction — the extract (the scout),
+the transform (the conversion), the load (the instance table) — and the loop
 between them.
 
 **Deliverable.** A corpus of document(s)/prompt(s) that reproduce the bug
@@ -16,19 +16,19 @@ disposable pre-filter that finds candidate reasoning parts cheaply, and
 only when the filter is accurate enough does a SQL query over the arc table
 return clean examples. That is the entire purpose of the scout loop.
 
-The chain — the top defines everything below it:
+The chain — the load defines everything below it:
 
-- **TOP — the instance table.** One row per arc. Queryable, portable,
+- **LOAD — the instance table.** One row per arc. Queryable, portable,
   durable. The minimal reproduction is read out of it.
-- **MIDDLE — the conversion.** Join each validated part into its arc, and
+- **TRANSFORM — the conversion.** Join each validated part into its arc, and
   convert the director's natural-language mandate into the table's
   columns. Natural language is never spoken to the database; it is
   compiled to data points here, and only here.
-- **BOTTOM — the scout.** Natural-language mandates in, validated signal
+- **EXTRACT — the scout.** Natural-language mandates in, validated signal
   parts out. The clue set is the pre-filter. Corpus-, model- and
-  language-bound: discarded once the top is robust.
+  language-bound: discarded once the load is robust.
 
-**The top table.** Each data point earns its place by what it feeds into
+**The load.** Each data point earns its place by what it feeds into
 the reproduction:
 
 | column | what it is | what it feeds |
@@ -56,13 +56,13 @@ just the failure point.
 
 **Portability.** The arc is the opencode harness's event model — the same
 code in any DB, any model, any language. The clues are this corpus's
-model-phrasing and do not port; the top never uses them.
+model-phrasing and do not port; the load never uses them.
 
-**The loop.** The top says which classes it needs → the middle compiles the
+**The loop.** The load says which classes it needs → the transform compiles the
 mandates → the scout validates them and refines the clue set → the refined
-mine is re-categorised → the top gains instances. It stops when every
-scenario the reproduction needs has validated arcs; then the bottom is
-discarded and the top stands.
+mine is re-categorised → the load gains instances. It stops when every
+scenario the reproduction needs has validated arcs; then the extract is
+discarded and the load stands.
 
 **Open calls.** (1) Row grain: one row = the full arc, or one row = the
 edit event with the arc retrieved by join. (2) `class` authorship: the

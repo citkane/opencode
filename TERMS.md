@@ -7,7 +7,7 @@ Entry form: `<term>: <brief description> -> <file>`
 
 ## The working set (definitions pending)
 
-realization · face · vehicle · mode · trigger · top · middle · bottom ·
-top table · part · clue · net · mine · census · population · field ·
+realization · face · vehicle · mode · trigger · extract · transform · load ·
+part · clue · net · mine · census · population · field ·
 round · scout · director · dispatch · brief · mandate · expedition ·
 channel · report · instances · signal · noise · label · meta
