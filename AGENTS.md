@@ -30,6 +30,18 @@ between them.
 - Churn — not yielding and asking when an inconsistency arises
 - Pushing without explicit instruction — commit is free, push is explicit
 
+## Incidents
+
+The work in this scope runs on the pre-PR host: the bug is live in the
+harness, and its surfaces (reads, rendered output, instruction
+reloads) are lies when the bug is in play. When the work confuses on
+its own read-outs — an edit resolution that will not settle, a reload
+that disagrees with disk, a state that cannot be verified — the
+procedure is: write an entry to `INCIDENTS.md` (what happened, the
+suspicion, the reconstruction: date/time, session id, git hashes, DB
+location) and yield. Bytes observed during the incident are not
+evidence; the analysis is a separate, later step.
+
 **The record:** `BUILD.md` (this directory) — the record of the NOW state; the sanity check on what happened.
 
 **The branches (this repo):** `dev` — the pre-PR source. `edit-contract` — the PR work (the fix), committed `29b11c0b98`
