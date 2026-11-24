@@ -15,6 +15,29 @@ lives in the user directory
 coordinator) and `BUILD.md` (this document's predecessor: the PR-work
 record). In case it is needed.
 
+## Housekeeping (standing — re-read after compaction)
+
+The documents are kept disciplined as they evolve; this is expected
+work in every future step, not a one-off. The moves:
+
+- state facts in the positive — a prohibition invites the true state
+  to load as an exception to the rule; the positive form removes the
+  hurdle,
+- each fact is owned by exactly one document — every other carrier
+  points,
+- a statement carries no surplus words — a phrase that adds nothing
+  is a drift mechanism; cut it.
+
+Example (labeled — from this branch's own history; the pattern is
+canonical, the instances are not): the fact base first read
+"PERSISTENT, never deleted whole" — a prohibition, which made the true
+state (genesis: the file simply appears) read as an exception to the
+rule. Stated positively: "born at genesis". It was then stated twice
+(DATA.md and db.py's docstring) — one owner, one pointer. Then
+trimmed: "born at genesis (schema only) and persistent. A mine
+rebuilds only cand / cand_clue." → "born at genesis." — the rebuild
+behavior has its own home; the rest carried nothing.
+
 ## P13 — trigger subagent failures (in flight)
 
 **State (mechanical, 2026-11-23)** — paths below are relative to the
