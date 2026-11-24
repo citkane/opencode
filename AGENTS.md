@@ -45,15 +45,7 @@ Two faces to look for:
   victim cannot confirm from its own eyes — the confusion is the signal; bytes read during the
   incident are not evidence.
 
-The task is only to write the incident report in `INCIDENTS.md`:
-
-    ## <date> — <short title>
-
-    **What happened:** <a brief record of what happened>
-
-    **Suspicion:** <error face / corruption face>
-
-    **Reconstruction:** date/time, session id, branch + git hashes, trace DB location, host binary
+The task is only to write the incident report in `INCIDENTS.md`, using the template there.
 
 ## Record
 

@@ -207,71 +207,6 @@ The task verb determines the composition mechanic a sentence invokes.
   whole); the accepted row is the fact, the mark stays a hypothesis. Verdicts are recorded here, never written back
   into DATA.
 
-## The self-episode (2026-11-23) — hypothesis: a corruption-face realization of the bug
-
-The SCAFFOLD.md clarity fix (a five-character insertion, "SANE population" → "SANE data population") ended in
-completed edits whose newString carried the paragraph's lines re-wrapped: in two of the three re-wraps the carried
-line's break landed at the file's line boundary + 1, and the tail word leaked onto its own line ("the", then "and").
-No error; the divergence was caught on read-back; the tail followed the doubt pattern (three edits, each fix
-exposing the next stranded word). Face: corruption. Leading reading: this is a realization of the bug in this
-study's own session — the composition event on its own subject — and the suspected birth mechanism is the pre-PR
-grep render's join.
-
-The mechanism, from source (verified byte-identical to the host in use): ripgrep splits at the file's line lengths
-and the row text carries its own terminator (`ripgrep.ts:268`); grep renders the preview row with that terminator
-(`grep.ts:54`); `lines.join("\n")` (`grep.ts:61`) is where the join's `\n` is born. Pre-PR, the LF face: every
-preview is double-terminated and the blank line sits inside the copy space, unattributed on the surface (BD-3,
-BD-4) — the file's line boundaries stand in the subject's context as hard breaks. The read render supplies the
-delimiter space whose width is the run-keeping +1 (BD-1).
-
-For:
-
-- The face matches the corruption definition: a write landed without an error, the bytes diverged from intent,
-  discovery on read-back, the doubt-pattern tail — the retry re-quotes through the same ambiguous render, the
-  failure compounds across retries (interrelationship point 5).
-
-- The tool span is proven faithful: for each edit the post-edit bytes equal the pure substitution of the logged
-  oldString → newString (the inputs recovered from the trace DB). That excludes the tool span as the generating
-  mechanism and points at the composition span — the documented birth site: "the failure is born in the composition
-  event; the code decides only the face."
-
-- The break lengths, counted against the file's actual lines (70 / 72 / 72 chars at the drift site): re-wrap one's
-  breaks at 71 and 72, re-wrap two's at 73 — in each, one boundary held exactly and the other sits at boundary + 1,
-  the delimiter-space width, the run-keeping shape (the per-line mixed selection, the M5 shape, transposed from the
-  indent axis to the wrap axis). The stranded word is the tail of the re-flowed line.
-
-- The pre-PR artifacts were in context at decode time: the read (20:06:17) and the grep (20:06:54, whose
-  double-terminated previews carried the content) immediately preceded the first drifted edit (20:09:32).
-
-Against / open:
-
-- N=1 episode (two drifts within it).
-
-- The composition span itself is not in the record — the decode is not observed. The break lengths fit the
-  inherited-surface reading and a free re-wrap at the file's boundaries alike; no byte comparison adjudicates
-  between them. The substitution check adjudicates the tool span only.
-
-- The population decides: whether this footprint (breaks at boundary + 1, stranded tail word, the pre-PR artifacts
-  in context, corruption face) occurs at scale is the scout loop's question, not an introspection question.
-
-The lessons (hold whatever the hypothesis resolves to):
-
-- A completed edit + bytes diverged from intent is a corruption-face candidate. It is auto-classified neither as a
-  false positive nor as the bug on the tool span alone.
-
-- The part-check licenses a part-scope claim: the chain is render → sent → logged → file, and the tool span is one
-  part of it. Declaring the incident's verdict from one span's faithfulness is the fallacy this study names —
-  committed in this study's own hands on this episode, and corrected by the same rule.
-
-- The break-length comparison is a verification instrument: the sent span's breaks against the file's actual line
-  boundaries — a cheap whole-check, the boundaries being a mechanical fact — alongside the file byte-audit.
-
-- User observation (the scout verifies per round): the hesitation vocabulary (the "hmm" family, the "wait"
-  framings) marks meta-code confusion — the subject's own utility code diverging from reality — and the reaction
-  can land when the corrupted artifact later misbehaves: a long-range join (marker → preceding edits to the touched
-  file → byte audit) that the per-event join structurally cannot see. The composition-event stage's join is
-  cross-event by design.
-
 ## The fallacy of composition (methodological guard)
 
 The term is the anchor. Ponder it before continuing: what is the fallacy. This section is a utility, and the
@@ -299,8 +234,7 @@ Applied to this study's own state (part-scope, tagged N):
   pair N=1 confounded, 2 smell aborts) licenses the current build, not the inverse verdict.
 
 - The self-episode (2026-11-23): a span's faithfulness declared the incident's verdict — the fallacy committed in
-  this study's own hands on the bug's own subject; the correction and the footprint are in the self-episode
-  section.
+  this study's own hands on the bug's own subject; the correction and the footprint are in INCIDENTS.md (Analysed).
 
 - The mechanism was reproduced in-house (run 12; the build-agent reproduction). Its standing in the population is
   re-derived when the scout-stage population is true. Only a run (N=1 per cell) bounds a cell.
