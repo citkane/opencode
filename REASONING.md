@@ -13,9 +13,10 @@
   prompt phrasing) is a leading candidate to be improved against DATA, not a requirement. Where something is actually
   tested, state it as such; where it is only a guess, leave it readable as one.
 
-- **Numbers trace.** Every count or figure in this document traces to a RUNS.md entry or a cited Q# query; a claim
-  about the specimen's structure traces to its promotion entry (BUILD logs the measured properties). An untraced
-  number is a stale artifact — re-derive it or remove it.
+- **Numbers trace.** Every count or figure in this document traces to a
+  cited Q# query or to its promotion entry in BUILD (which records the
+  measured properties). An untraced number is a stale artifact —
+  re-derive it or remove it.
 
 - **Control.** The user retains full manual control. The model improves this document ONLY on the user's explicit
   instruction; one improvement completes in one turn, then yield. The instruction is not a pinned state — it never
