@@ -14,7 +14,8 @@
   tested, state it as such; where it is only a guess, leave it readable as one.
 
 - **Numbers trace.** Every count or figure in this document traces to
-  its promotion entry in BUILD (which records the measured properties).
+  its promotion entry in SCAFFOLD.md (which records the measured
+  properties).
   An untraced number is a stale artifact — re-derive it or remove it.
 
 - **N tags.** A part-check licenses at most a part-scope claim, tagged with its sample size (N). A whole-verdict
@@ -23,8 +24,6 @@
 - **Control.** The user retains full manual control. The model improves this document ONLY on the user's explicit
   instruction; one improvement completes in one turn, then yield. The instruction is not a pinned state — it never
   persists; the next improvement needs another explicit instruction.
-
-- Mechanical state (specimen, host, next step): BUILD.md, §P13.
 
 ## Binding evaluation
 
@@ -36,7 +35,7 @@ then edit the document as a contextual whole.
 
 The scout stage: rebuild the CORRECT data population so DATA is true again, and read the minimal reproduction corpus
 out of it. The loop is SCAFFOLD.md's (the net, the mine, the field, the report, the verification into instances); the
-cursor is BUILD.md P13. The reproduction needs the ARC — the ordered sequence user turn → reasoning → edit event →
+cursor is the database. The reproduction needs the ARC — the ordered sequence user turn → reasoning → edit event →
 tail; the trace DB holds every arc; it does not index them. The scout's clue net is the disposable pre-filter that
 finds candidate reasoning parts cheaply; the director verifies the marks against the trace DB; the verified rows grow
 the top (the instance table).

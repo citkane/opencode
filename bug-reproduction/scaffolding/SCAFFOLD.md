@@ -1,11 +1,10 @@
 # SCAFFOLD — the scout stage (edit-contract / P13)
 
-Snapshot 2026-11-23.
 This file holds what disk cannot: the loop — its purpose, directives,
-vocabulary, and method. Where we are and what is next is the cursor in
-BUILD.md (P13). Entry into the scope is AGENTS.md (branch root) — the
-gate and the load order; what disk holds (locations, counts, the
-census) is re-derived at resume.
+vocabulary, and method. Where we are, what is next, and what disk
+holds (locations, counts, the census) are derived from the database
+(the state of its tables). Entry into the scope is AGENTS.md (branch
+root) — the gate and the load order.
 The scout's code lives beside this file (scout/); DATA.md, one level up,
 documents the fact base (data.sqlite, mine.out) and the operations.
 
@@ -62,7 +61,7 @@ DEFINITION:
 - REASONING.md is editable only on explicit user instruction (it is the
   binder; read it). The reproduction vehicle is HELD — its prompt,
   fixture, and harness stay as they are until the data population is
-  complete and evaluated (the resume flow: BUILD.md, P13); the scout's
+  complete and evaluated (the resume: REASONING.md); the scout's
   dispatch prompt is the only prompt authored in this loop, new per
   round.
 
