@@ -44,6 +44,9 @@ This is different to a statement form, eg "[subject] is a fallacy" or "fallacy: 
 
 The bug is present on the running harness, so incidents must be reported for later analysis.
 
+Before a task that will edit a document, copy the target to /tmp, date-time stamped; the analysis then
+has the pre-edit bytes.
+
 Before each yield, evaluate: "Did I perform an edit since the user's last prompt?" "Did a tool error
 occur while editing?" "Was I confused during editing?"
 

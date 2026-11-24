@@ -207,10 +207,9 @@ The task verb determines the composition mechanic a sentence invokes.
   whole); the accepted row is the fact, the mark stays a hypothesis. Verdicts are recorded here, never written back
   into DATA.
 
-## The fallacy of composition (methodological guard)
+## Fallacy scope
 
-The term is the anchor. Ponder it before continuing: what is the fallacy. This section is a utility, and the
-statements below apply it. After any reasoning, evaluate the decisions that belong to it in this context.
+After any reasoning, evaluate the decisions that belong to it in this context.
 
 The bug's shape grounds it: decode each line, join the lines into a span, the matcher checks the join as one
 conjunction. The study makes the same move — it judges a property of the whole (does the design hold? is the state
