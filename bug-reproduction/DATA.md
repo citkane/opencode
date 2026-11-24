@@ -1,9 +1,4 @@
-# DATA — the scout apparatus interface
-
-## Purpose
-
-The scout apparatus: the fact base (`data.sqlite`, `mine.out`) and the
-code that operates it (`scaffolding/scout/`).
+# DATA — the source of truth for REASONING
 
 ## The database
 
