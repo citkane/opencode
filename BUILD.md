@@ -22,10 +22,12 @@ branch root of this scope unless stated otherwise.
 
 - Scout loop (the active P13 thread; method:
   `bug-reproduction/scaffolding/SCAFFOLD.md`): the net is seeded from
-  the protected genesis clue set; the mine is live (census:
-  `mine.out`); the channel is smoke-tested end to end. Cursor: R1's
-  field is unbuilt — the next action is to build it and dispatch R1
-  (the round sequence in SCAFFOLD.md).
+  the protected genesis clue set
+  (`scaffolding/scout/genesis-clues.json`); the fact base
+  (`data.sqlite`, `mine.out`) is rebuilt at the loop's genesis
+  (`clues.py init` + `miner.py`). Cursor: R1's field is unbuilt — the
+  next action is to build it and dispatch R1 (the round sequence in
+  SCAFFOLD.md).
 
 - Live specimen: `bug-reproduction/scaffolding/specimen/relay.ts` (158
   lines, sha `7b71b59c…`) — the post-run-15 state of relay v2 (15
@@ -60,9 +62,9 @@ branch root of this scope unless stated otherwise.
 
 - Data layer (`bug-reproduction/`): fact base (`DATA.md` ·
   `data.sqlite` · `mine.out`) · `scaffolding/scout/` (db · clues ·
-  miner · field · report · verify · scout_offby · genesis-clues.json) ·
-  `scaffolding/event/` (`audit.py` · `trace.py`) ·
-  `scaffolding/prepr/` · `scaffolding/specimen/`.
+  miner · field · report · verify · genesis-clues.json) ·
+  `scaffolding/event/` (`audit.py`) ·
+  `scaffolding/specimen/`.
 
 **Next (mechanical)**
 
