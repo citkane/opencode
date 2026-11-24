@@ -9,8 +9,8 @@ edit calls) is UNWIRED for the scout stage.
 
 # The database
 
-`data.sqlite` (this directory) — PERSISTENT, never deleted whole. A mine
-rebuilds only `cand` / `cand_clue`.
+`data.sqlite` (this directory) — born at genesis (schema only) and
+persistent. A mine rebuilds only `cand` / `cand_clue`.
 
 | table | owner | content |
 |---|---|---|
