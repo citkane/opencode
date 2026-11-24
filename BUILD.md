@@ -69,8 +69,9 @@ branch root of this scope unless stated otherwise.
   inconsistency, redundant stages present. Validate before promotion
   (Next, step 1).
 
-- Host: the pre-PR build the user explicitly loads — `binary/dev`
-  (compiled by the genesis workflow; AGENTS.md).
+- Host: the pre-PR build the user explicitly loads —
+  `binary/opencode_2.2.5_old` (compiled by the genesis workflow;
+  AGENTS.md).
 
 - Subject: the default harness agent `general` (subagent spawn).
   Post-trigger confirmation: `doc-worker` (decontaminated definition —

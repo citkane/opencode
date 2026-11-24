@@ -36,7 +36,10 @@ history is reference history, noisy as needed. When a task needs the
 `git checkout` the other; worktrees and `git show` are equally valid
 when better suited to the task.
 
-**The binaries:** `binary/` holds the two hosts — `dev` (the pre-PR
-build) and `edit-contract` (the post-PR build). A clean pull holds
-neither; the genesis workflow compiles them from their branches. The
-elected host is verified with the user at session start.
+**The binaries:** `binary/` holds the two hosts —
+`opencode_<version>_old` (the pre-PR build, built from `dev`) and
+`opencode_<version>_new` (the post-PR build, built from
+`edit-contract`). A clean pull holds neither; the genesis workflow
+builds them with bun (`mise.toml` at the branch root pins the
+toolchain). The elected host is verified with the user at session
+start.
