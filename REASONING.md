@@ -17,6 +17,9 @@
   its promotion entry in BUILD (which records the measured properties).
   An untraced number is a stale artifact — re-derive it or remove it.
 
+- **N tags.** A part-check licenses at most a part-scope claim, tagged with its sample size (N). A whole-verdict
+  requires the whole: the full population for data claims (a query over all rows), the full text for reasoning claims.
+
 - **Control.** The user retains full manual control. The model improves this document ONLY on the user's explicit
   instruction; one improvement completes in one turn, then yield. The instruction is not a pinned state — it never
   persists; the next improvement needs another explicit instruction.
@@ -211,29 +214,5 @@ The task verb determines the composition mechanic a sentence invokes.
 
 After any reasoning, evaluate the decisions that belong to it in this context.
 
-The bug's shape grounds it: decode each line, join the lines into a span, the matcher checks the join as one
-conjunction. The study makes the same move — it judges a property of the whole (does the design hold? is the state
-coherent?) from samples of the parts. The property lives on the whole; the samples mislead.
-
-The rule: a part-check licenses at most a part-scope claim — tag it with its sample size (N) so it is read as one. A
-whole-verdict requires the whole: the full population for data claims (a query over all rows), the full text for
-reasoning claims. The N tag marks the scope; it does not license the part→whole upgrade.
-
-The object and the instrument are the same system: edits composing this state run on the pre-PR host, and those
-edits are runs of the whole (O1 — this study's own session — fails on both faces and is recovered by the byte-check
-→ re-compose → re-read path; the population is appendable). The induced experiment aims at the subagent composing
-them itself.
-
-Applied to this study's own state (part-scope, tagged N):
-
-- The prose era (3 "no-trigger" prose runs + 2 word-salad flags) licensed the vehicle change (prose → code), not a
-  verdict on the mechanism.
-
-- The code era (11 clean decompositions, 1 compound-loaded fire — error M1 ×2, uniform +2, run 12 —, 1 verification
-  pair N=1 confounded, 2 smell aborts) licenses the current build, not the inverse verdict.
-
-- The self-episode (2026-11-23): a span's faithfulness declared the incident's verdict — the fallacy committed in
-  this study's own hands on the bug's own subject; the correction and the footprint are in INCIDENTS.md (Analysed).
-
-- The mechanism was reproduced in-house (run 12; the build-agent reproduction). Its standing in the population is
-  re-derived when the scout-stage population is true. Only a run (N=1 per cell) bounds a cell.
+The bug is the fallacy instantiated — every line decodes clean; the joined span fails. The study makes the same move:
+it judges a property of the whole from samples of the parts.
