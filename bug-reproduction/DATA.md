@@ -1,41 +1,37 @@
 # DATA — the scout apparatus interface
 
-# Purpose
+## Purpose
 
-Fact base for the study. Current stage: the scout stage — the candidate
-net over the live trace DB and the report channel that carries each
-scout's findings. The composition-event stage (per-event statistics over
-edit calls) is UNWIRED for the scout stage.
+The scout apparatus: the fact base (`data.sqlite`, `mine.out`) and the
+code that operates it (`scaffolding/scout/`).
 
-# The database
+## The database
 
 `data.sqlite` (this directory) — born at genesis.
 
 | table | owner | content |
 |---|---|---|
 | `clue` | clues.py | the ACTIVE net: one row per pattern; a clue is a name with >=1 pattern |
-| `trashcan` | clues.py | DEAD clues: demoted by the director after evaluating a report (a clue definitely noise, or a wildcard no longer needed). Never matched, never fielded. A record an audit may need |
-| `cand` | miner.py | one row per candidate part: ptr (fetch key), store, sid (the only metadata), term_total, clues (names matched), raw_cr (reference only) |
+| `trashcan` | clues.py | DEAD clues: trashed by the director. Never matched, never fielded; the audit's record |
+| `cand` | miner.py | per part: ptr (fetch key), store, sid, term_total, clues (names matched), raw_cr (reference) |
 | `cand_clue` | miner.py | per (part, clue) occurrence count |
-| `mandate` | report.py | the director's hypothesis per scout, set before dispatch (a dispatch log; the mandate POOL lives in SCAFFOLD.md, never here) |
-| `fieldkey` | field.py | the [n] -> ptr hinge per scout; director-only (the scout never sees a ptr) |
-| `report` | report.py | one row per examined part: key, ptr, cls (signal / noise / error / corruption — per-round vocabulary, declared in the dispatch), label (noise rows: a free-form scout string, unbounded set, never validated), reason, quote |
-| `report_note` | report.py | the report's prose sections (judgment first; scout and director notes) |
-| `instances` | verify.py | the DIRECTOR-VERIFIED seed: key, ptr, face (error / corruption), note. The top table's population, growing per round. The scout's mark stays in report (hypothesis); the accepted row is the fact |
+| `mandate` | report.py | the director's hypothesis per scout, set before dispatch |
+| `fieldkey` | field.py | the [n] -> ptr hinge per scout; director-only |
+| `report` | report.py | one row per examined part: key, ptr, cls, label, reason, quote |
+| `report_note` | report.py | the report's prose sections (scout and director notes) |
+| `instances` | verify.py | the verified seed: key, ptr, face (error / corruption), note. The top table's population |
 
-# Methodology
+## Methodology
 
 Source: `~/.local/share/opencode/opencode.db`, read-only. Two stores,
-split by time (migration ~11-17), not by agent: assistant content in
-`session_message` (`type:"reasoning"|"text"|"tool"`), and
-`session_part`. `session_v2` carries id/title/agent/model.
+split by time, not by agent: assistant content in `session_message`
+(`type:"reasoning"|"text"|"tool"`), and `session_part`.
 
 - `python3 clues.py init` — seed the active clue set from
-  `genesis-clues.json` (the hand-designed 87; protected).
-- `python3 clues.py add NAME GRP TIER PATTERN...` — add a clue
-  (director, after evaluating a report).
-- `python3 clues.py trash NAME [note]` — move a clue to the trashcan
-  (director; the only actor who trashes).
+  `genesis-clues.json` (the hand-designed 87); refuses if the net is
+  seeded (`--force` reseeds).
+- `python3 clues.py add NAME GRP TIER PATTERN...` — add a clue (director).
+- `python3 clues.py trash NAME [note]` — move a clue to the trashcan (director).
 - `python3 clues.py list` — the active set + the trashcan.
 - `python3 miner.py` — mine the active clue set over the live DB;
   rebuild cand / cand_clue; write the census to `mine.out`.
@@ -45,20 +41,17 @@ split by time (migration ~11-17), not by agent: assistant content in
 - `python3 field.py build ID --per-group N` — stratified sample: N
   parts per clue group (each part assigned to the first group it
   matched), instead of a uniform random count.
-- `python3 field.py build ID --instances FACE|all` — sample source is
-  the director-verified set (instances), not the mine; for the
-  context rounds that work on what verification proved.
+- `python3 field.py build ID --instances FACE|all` — the sample source
+  is the instances table, not the mine.
 - `python3 field.py build ID --context` — per-sample mechanical
   context: the preceding user turn, the next tool event (name, input
   summary), and its result (status + error message or success text),
   each windowed (`--ctx-window CHARS`, default 400).
 - `python3 report.py mandate ID TEXT` — set the round's mandate.
-- The scout appends compact JSON lines to its report file, section by
-  section (one line per instance / note); `python3 report.py load ID
-  FILE` folds them into the channel; `python3 report.py show [ID]`
-  reads them.
-- `python3 report.py note ID SECTION TEXT` — a director-authored note
-  row (e.g. the verification summary of a round).
+- The scout's report file is compact JSON lines (one per instance /
+  note); `python3 report.py load ID FILE` folds them into the channel;
+  `python3 report.py show [ID]` reads them.
+- `python3 report.py note ID SECTION TEXT` — a director-authored note row.
 - `python3 verify.py show ID [CLS ...]` — the director's evidence per
   marked row: preceding user turn, next tool event, its result
   (default: the realized marks signal / error / corruption).
@@ -66,31 +59,20 @@ split by time (migration ~11-17), not by agent: assistant content in
   instances (the verified seed). `python3 verify.py list` — the seed.
 
 Population: every model-generated text part in which >=1 active clue
-matched. The net NEVER prunes: over-inclusion costs only reading,
-under-inclusion deletes signal no later stage can recover. Meaning is
-deferred to the scout (the context judgment) and the middle
-(categorization); the mine only finds, tags, and counts.
+matched. The mine only finds, tags, and counts.
 
-# The report row format
+## The report row format
 
-The per-round vocabulary is declared in the round's dispatch; the
-loader validates against the union (signal / noise / error /
+The loader validates cls against the union (signal / noise / error /
 corruption) and is round-agnostic.
 
 Instance line:
 `{"key": n, "cls": "...", "label": "...", "reason": "...", "quote": "..."}`
 
-- cls — the part-side decision; a round's dispatch declares its
-  vocabulary (round 1 triage: error / corruption / noise; later
-  rounds: signal / noise).
-- label — noise rows only: the scout's own classification of what kind
-  of noise this is. A free-form string from an unbounded set; the
-  apparatus records it, never checks it, never counts it.
-- reason — required for noise rows (why the clue matched without
-  signal).
-- quote — the evidence, verbatim.
+- cls — the part-side decision.
+- label — required on noise rows; a free-form string beyond that.
+- reason — stored as given.
+- quote — stored as given.
 
 Note line:
-`{"note": "section", "text": "..."}` — the judgment section comes first
-(the report opens with the mandate's judgment).
-
+`{"note": "section", "text": "..."}` — the report's prose sections.
