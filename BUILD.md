@@ -23,9 +23,9 @@ branch root of this scope unless stated otherwise.
 - Scout loop (the active P13 thread; method:
   `bug-reproduction/scaffolding/SCAFFOLD.md`): the net is seeded from
   the protected genesis clue set
-  (`scaffolding/scout/genesis-clues.json`); the fact base
-  (`data.sqlite`, `mine.out`) is rebuilt at the loop's genesis
-  (`clues.py init` + `miner.py`). Cursor: R1's field is unbuilt — the
+  (`scaffolding/scout/genesis-clues.json`); the fact base exists
+  fresh (schema only) — `clues.py init` + `miner.py` populate it
+  (the mine writes `mine.out`). Cursor: R1's field is unbuilt — the
   next action is to build it and dispatch R1 (the round sequence in
   SCAFFOLD.md).
 
