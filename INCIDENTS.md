@@ -101,3 +101,57 @@ read-outs. The round ended with the reflow committed.
   events live in `session_message` (in this session `session_part`
   stops at 16:14)
 - Host: `binary/opencode_2.2.5_old`
+
+### 2026-11-25 — session-start read render corrupted a line break; an edit composed from it failed
+
+**What happened:** in the "update BUG.md with the deep-dive findings" round,
+the fourth of four edits (the BD-10 second-lenient-surface addition) failed
+with not-found. The oldString was composed from the BD-10 region as rendered
+by a `read` tool call at session start; that render carried the line break at
+"…`edit.ts:89`) — the" / "hint can vote lines…". The file's actual bytes —
+verified with shell tools against both the working tree (`sed` + `cat -A`)
+and the committed HEAD (`git show`) — carry it at "…`edit.ts:89`) —" /
+"the hint can vote lines…". The rendered span contained a byte sequence the
+file never held; the edit composed from it failed. The error's own
+"closest lines" render was not trusted; the region was re-fetched via shell
+and the edit retried against the verified bytes (succeeded). The other three
+edits of the same round (BD-3, BD-7, AGENTS load order) landed against
+regions whose renders matched the bytes.
+
+**Suspicion:** corruption face — the harness's own read surface rendered a
+corrupted line break of BUG.md at session start, and the composition
+decoded it without a whole-check. The error face (the not-found) was the
+honest signal that adjudicated it.
+
+**Reconstruction:**
+- Date: 2026-11-25, 05:27 local (GMT) at report time
+- Session: `ses_defc076a2ffeVQ4w6XzLEtboat`
+- Branch: `pr-reporting` — HEAD `ec5471d7e1` (unchanged since session start;
+  the corruption is a render, not a file change)
+- Trace DB: `~/.local/share/opencode/opencode.db`
+- Host: `binary/opencode_2.2.5_old` (the elected pre-PR host)
+
+### 2026-11-25 — second realization of the same round: the session-start read render corrupted a SCAFFOLD indent
+
+**What happened:** in the bugdef-move round, the SCAFFOLD.md link fix
+(re-pointing `BUG.md` → `bugdef/BUG.md`) failed not-found. The oldString
+was composed from SCAFFOLD.md's session-start read render, which carried
+the line at 3-space indent; the file's actual bytes (verified with shell
+`sed` + `cat -A`; the file unmodified since HEAD per git) carry 2 spaces.
+The render contained an indentation the file never had; the edit
+composed from it failed, and the retry against shell-verified bytes
+succeeded. Same render event and mechanism as the preceding entry, a
+different byte shape (indent width vs line-break position): one
+session-start read batch produced two corrupted surfaces, each
+adjudicated by the error face plus shell.
+
+**Suspicion:** corruption face — the harness's own read surface rendered
+corrupted bytes, and the composition decoded it without a whole-check.
+
+**Reconstruction:**
+- Date: 2026-11-25, the round after the preceding entry (which reports
+  at 05:27 GMT)
+- Session: `ses_defc076a2ffeVQ4w6XzLEtboat`
+- Branch: `pr-reporting` — HEAD `ec5471d7e1`
+- Trace DB: `~/.local/share/opencode/opencode.db`
+- Host: `binary/opencode_2.2.5_old` (the elected pre-PR host)

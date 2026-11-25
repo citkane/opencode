@@ -154,12 +154,30 @@ def context_block(ptr, a):
     return out
 
 
-def stratify(rows, n, seed):
-    """n parts per clue group; each part is assigned to the first group
-    (alphabetically) it matched. Deterministic."""
+def group_strength(d, ptrs):
+    """Per part: {clue group -> total occurrences of the group's clues in
+    it}. The group is the clue name's prefix before its first '.'."""
+    out = {}
+    if not ptrs:
+        return out
+    q = "select ptr, clue, n from cand_clue where ptr in (%s)" % (
+        ",".join("?" * len(ptrs)))
+    for ptr, clue, n in d.execute(q, ptrs):
+        per = out.setdefault(ptr, {})
+        g = clue.split(".")[0]
+        per[g] = per.get(g, 0) + n
+    return out
+
+
+def stratify(d, rows, n, seed):
+    """n parts per clue group; each part is assigned to the group with the
+    most clue occurrences in it (ties: first group alphabetically).
+    Deterministic."""
+    strengths = group_strength(d, [r[0] for r in rows])
     groups = {}
-    for ptr, _s, _sid, clues in rows:
-        g = clues.split(",")[0].split(".")[0]
+    for ptr, _s, _sid, _clues in rows:
+        per = strengths[ptr]
+        g = min(per, key=lambda g: (-per[g], g))
         groups.setdefault(g, []).append(ptr)
     rng = random.Random(seed)
     out = []
@@ -189,7 +207,7 @@ def select(a):
                 "instr(',' || clues || ',', ',%s,') > 0" % c for c in a.clue)
         rows = d.execute(q).fetchall()
         if a.per_group:
-            keep = set(stratify(rows, a.per_group, a.seed))
+            keep = set(stratify(d, rows, a.per_group, a.seed))
             rows = [r for r in rows if r[0] in keep]
         sel = rows
         src = "candidate parts"

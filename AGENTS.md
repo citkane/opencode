@@ -1,19 +1,27 @@
 # AGENTS — the pr-reporting scope
 
-**Gate:** the bug is `BUG.md` — read it first. It is understood throughout all stages: all work in this scope
-is in service of reproducing it.
+**Gate:** the bug is `bugdef/BUG.md` — read it first. It is understood throughout all stages: all work
+in this scope is in service of reproducing it.
 
 ## Load order
 
 Each document is consistent in itself, given what the load order already established; the order carries the relationship
 between them.
 
-1. `BUG.md` — the bug, in the pre-PR state only.
-2. `TERMS.md` — the scope's vocabulary.
-3. `SCHEMA.md` — the ETL data pipeline of the reproduction (extract / transform / load).
-4. `REASONING.md` — the current hypothesis and the state of the experiment; fluid.
-5. `bug-reproduction/scaffolding/SCAFFOLD.md` — the method of the current stage (the scout loop).
-6. `INCIDENTS.md` — the incident log.
+1. `bugdef/BUG.md` — the bug, in the pre-PR state only.
+2. `bugdef/TAXONOMY.md` — the bug's categorisation: roots → variants → symptoms → faces; the mental
+   model over the facts.
+3. `TERMS.md` — the scope's vocabulary.
+4. `SCHEMA.md` — the ETL data pipeline of the reproduction (extract / transform / load).
+5. `REASONING.md` — the current hypothesis and the state of the experiment; fluid.
+6. `bug-reproduction/scaffolding/SCAFFOLD.md` — the method of the current stage (the scout loop).
+7. `INCIDENTS.md` — the incident log.
+
+## General rules
+
+Statements carry their weight in the RFC 2119 lexicon (MUST / SHOULD / MAY, and their NOT forms) where non-obvious.
+MD column wraps SHOULD be at 120 characters; tables MAY overflow.
+
 
 ## The fallacy of composition
 
@@ -24,15 +32,14 @@ The general pattern to match is "[verb] the fallacy [scope]" eg. consider the fa
 A simple "consider the fallacy" will apply to the current contextual scope.
 This is different to a statement form, eg "[subject] is a fallacy" or "fallacy: [subject]", which is NOT a trigger.
 
-## Statement weight
-
-Statements carry their weight in the RFC 2119 lexicon (MUST / SHOULD / MAY, and their NOT forms) where non-obvious.
 
 ## Bad habits to be avoided
 
 - Inventing concepts, categories, or problems that do not exist (slop)
 - Duplication (DRY) — a fact has one home; a second copy is a drift engine
 - Fossilising — absolute statements and labels outlive the state they describe
+- Resurrecting purged content — a deletion is the document's newest state; git history is not a channel
+  to read back what the user intentionally removed
 - Overengineering — structure that carries no load
 - Verbosity — surplus words are a drift mechanism
 - Presenting examples as canonical fact — the instance is read as the rule

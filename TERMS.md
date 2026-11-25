@@ -5,9 +5,5 @@ where a term's expansion lives — not a load order.
 
 Entry form: `<term>: <brief description> -> <file>`
 
-## The working set (definitions pending)
+## (definitions pending - hierarchy: terms may build on terms, but no term must rely on a child term)
 
-realization · face · vehicle · mode · trigger · extract · transform · load ·
-part · clue · net · mine · census · population · field ·
-round · scout · director · dispatch · brief · mandate · expedition ·
-channel · report · instances · signal · noise · label · meta

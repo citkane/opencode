@@ -159,7 +159,7 @@ R4 draws.
   scout — the categories that will align to the load's columns,
   the reproduction materials. At genesis it is an ASSUMPTION: the
   director's best inference from the task, the harness (opencode), and
-  the bug (BUG.md). It is fluid: per report, the director discards
+  the bug (bugdef/BUG.md). It is fluid: per report, the director discards
   (disproven — a new one is created), replaces (a newly gleaned
   hypothesis beats a remaining one — a swap), creates (gleaned: a
   noise label that names the shape the part belongs to is a mandate in

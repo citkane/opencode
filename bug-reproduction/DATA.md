@@ -34,8 +34,9 @@ split by time, not by agent: assistant content in `session_message`
   CHARS] [--seed N]` — the round field: `ID-mech.txt` +
   `ID-samples.txt` + the fieldkey rows.
 - `python3 field.py build ID --per-group N` — stratified sample: N
-  parts per clue group (each part assigned to the first group it
-  matched), instead of a uniform random count.
+  parts per clue group (each part assigned to the group with the most
+  clue occurrences in it; ties: first group alphabetically), instead of
+  a uniform random count.
 - `python3 field.py build ID --instances FACE|all` — the sample source
   is the instances table, not the mine.
 - `python3 field.py build ID --context` — per-sample mechanical

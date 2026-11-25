@@ -4,6 +4,11 @@ The object of the study, in the pre-PR state only. Every stage of the
 reproduction reads this before anything else: the bug is what the corpus
 reproduces, and no stage's work is meaningful without it.
 
+**Gate:** the bug is read with its categorisation: `TAXONOMY.md` (this
+directory) is part of the bug definition — the mental model over these
+facts. Read it with this file; the facts stay in this file, the
+abstraction language stays there.
+
 ---
 
 **Scope.** The bug is a complex interrelationship between a number of catalysts
@@ -47,7 +52,11 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   CRLF file → `"…\r\n"`, LF file → `"…\n"`, CR-only file → the *entire file
   as one line* (`"alpha\rbravo\rcharlie\r"`). Grep renders the row verbatim
   (`grep.ts:54`) and joins rows on `\n` (`grep.ts:61`): every preview line is
-  double-terminated — its own terminator plus the join's.
+  double-terminated — its own terminator plus the join's. A fourth split:
+  a row exceeding `MAX_LINE_CHARS` is character-sliced and re-encoded, then
+  a literal `...` appended (`ripgrep.ts:247-248`) — the terminator can fall
+  off the cut (a single-terminated row, no blank-line artifact), and the
+  ellipsis is a spawned byte that is not in the file. [code]
   [code + observed on system rg 15.2.0; the running host is confirmed
   pre-PR]
 
@@ -132,6 +141,22 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   that land; its dropped bytes (BD-6a-i) are the file's trailing whitespace
   that dies. Both sides are necessary for the corruption faces. [code]
 
+  Traced downstream (the pre-PR functions, observed): when the region's
+  *last* line carries a spawn byte (BD-5, CRLF), the verbatim write places
+  it adjacent to the file's own terminator — `contentEnd` (BD-6b) excludes
+  the terminator from the region, and `withRegionEndings` re-attaches
+  endings to every line but the last — landing a doubled terminator (`\r`
+  on the `\r\n`): `…content\r` → `…edited\r\r\n…`. Three surfaces conceal
+  the result, each independently: the endings census (`lineEnding`,
+  `edit.ts:105-110`) counts the `\r\n` pair, so the file reports as plain
+  CRLF; the paged re-read strips exactly one trailing `\r`
+  (`read-filesystem.ts:298`) and renders the original stray byte — the
+  pre-edit illusion; and the mask's `trimEnd` re-accepts the doubled line
+  as cleanly as a clean one, so every retry re-writes, re-lands, and
+  re-illusions. The A8 verification ("an audit that knows to look") is a
+  file audit for `\r\r\n`. [code; the trace is observed on the pre-PR
+  functions]
+
 **Code errors — the read side**
 
 - **BD-8 · the CRLF rendering split.** The whole-file path splits raw on
@@ -168,7 +193,11 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   (`edit.ts:204`) collapses every whitespace run, including tabs and `\r` —
   more lenient than every matcher tier (the typographic tier is one-to-one,
   `edit.ts:176`; the trailing tier compares runs verbatim, `edit.ts:89`) —
-  the hint can vote lines the matcher can never accept. [code; "structural
+  the hint can vote lines the matcher can never accept. A second lenient
+  surface in the same function: the "already applied" check (`edit.ts:202`)
+  fires on a whole-string inclusion under the typographic tier's
+  normalization — again more lenient than every matcher tier. [code]
+  [code; "structural
   contributor to the retry loop" = inference, N=1]
 
 **The interrelationship — how the parts combine**
