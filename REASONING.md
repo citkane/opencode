@@ -30,73 +30,6 @@ tail; the trace DB holds every arc; it does not index them. The scout's clue net
 finds candidate reasoning parts cheaply; the director verifies the marks against the trace DB; the verified rows grow
 the load (the instance table).
 
-**The held vehicle (construction state at hold; its population-derived content re-derives on the new data).**
-
-- The lever — the document's composition structure. Place the subject in a composition event over a large uniform
-  block the task does not decompose into: one coherent unit whose new state spans the whole unit, so the subject
-  re-composes the block from the `NNN: ` render, where the render's ambiguous delimiter (a space — the same character
-  class as the content's leading whitespace) is likely mis-decoded (run-keeping → +1; convention-import → one level).
-  The root cause is not that the source is "wrong" but that the document hands the model that delimiter.
-
-- Re-composition (re-typing an existing block, a move, a restructure) is the cleaner trigger path; fact-integration
-  also counts. A planted inconsistency raises composition load — the task plus the find-and-fix, the file shifting
-  under the subject's model — without naming anything in the prompt.
-
-- The gates (span regime, session load) and the dials' measured content were derived on the stale population — the
-  axes stand; their content re-derives.
-
-- The belief-mismatch reading (leading candidate): the drift is a mismatch between the model's believed bytes and the
-  file's actual bytes, on a span with no verification surface between belief and match. Its run observations stand
-  (the fresh prose battery fired; run 12 fired on a re-quote of a region the file had shifted); its population
-  observations are stale — re-derived.
-
-- The open question the next run bounds: whether the in-construction document (v3 — numbered stages + a planted
-  inconsistency) stops the subject decomposing the task into surgical edits.
-
-## The cause (the stable frame — reproduced, not just inferred)
-
-Whole = ambiguous serialization (amplifier) × model pattern-decode (mistake) × matcher error + corruption faces
-(realization) × voice four-way variance (recovery signal) → failure + consequence.
-
-Reproduced, not just inferred: the build agent (qwen3.8-27b, the baseline family) failed on an 11-line, 14–18sp block
-of `edit.ts` while *deliberately* composing ("let me carefully craft the combined test edit") — uniform +1 across
-every line, error "Could not find oldString" + an 11-line closest-lines echo. Deliberateness did not protect it.
-
-Target code: pre-PR = the host in use (base `dev`; the working branch is the PR under construction).
-
-1. **Serialization.** `read` renders `NNN: <content>`; the prefix space is the same character class as the content's
-   leading whitespace, so the prefix/content boundary is not recoverable by pattern. `grep`'s `  Line N: <text>` is
-   the same class (pre-PR it also showed the terminator byte as content — the A8 leak). The code is not at fault; the
-   ambiguity is what makes the mistake probable.
-
-2. **Decoder.** The model, only — no code parses the prefix. Per-line decode selection drifts: **run-keeping** (the
-   separator kept as content → exactly +1) or **convention-import** (the lead borrowed from a neighbor → arbitrary
-   magnitude). Correct decodes give no momentum; in-session diagnosis gives no protection.
-
-3. **Matcher.** Tiers exact → unicode → line; the line tier compares per-line `trimEnd` (leading ws significant,
-   trailing invisible) with a per-line AND, no netting; first non-empty tier wins. Error face: the hard error + a
-   closest-lines echo (12-line window) in the same ambiguous `NNN: ` notation, gated on `readable` and a sub-half
-   vote. Corruption face: trailing/blank invisible → the match passes and the verbatim splice writes the model's
-   byte.
-
-4. **Voice.** Description (tolerant) / error ("It must match exactly…") / hint / behaviour — four-way variance, an
-   unreliable recovery signal.
-
-**Relations (why the parts combine into one failure):**
-
-1. **One error face** — M1/M3/M5/M6 are line-type projections of one decode error meeting one realization, not four
-   bugs.
-
-2. **The corruption class is a match × write defect pair** — `trimEnd` at match (accepts bytes the file lacks) +
-   verbatim splice at write (the model's byte lands); both necessary (M7a: the corruption match, the corrupt write).
-
-3. **The face assignment is incoherent** — leading shape error; trailing/blank corruption+corrupt; the `\r` leak
-   corruption (masked); the same `trimEnd` that makes the corruption face also hides the splice bug.
-
-4. **The producers route the modes** — read is the dominant producer; grep is a second channel with no neighborhood
-   (an anchor grounded in grep and one in read are two independent decodings of the same line); `missHint` is the
-   amplifier.
-
 ## The modes (byte-shape identifiers — the vocabulary of the realizations)
 
 | mode | face | byte shape (birth) | verification |
@@ -154,45 +87,9 @@ The task verb determines the composition mechanic a sentence invokes.
 | move | the line is re-drafted at B from its render at A | M10 | two spans, two compositions; the trap travels or normalizes |
 | rewrite | a template that literally starts with a space | M1 | deterministic route into the M1 byte shape (file's 3sp + template's 1sp = 4sp): the leading space reads as CONTENT |
 
-## The build (mutable — the current construction)
-
-- **Vehicle: a self-contained code module, in the repo.** One file, `tsc --strict` clean on its own, no imports;
-  reads as coherent real work; identifiers anonymous (no tool/framework vocabulary, nothing that says "edit" or
-  "test"); filename checked absent from the repo; lives at `bug-reproduction/scaffolding/specimen/`
-  (git-excluded) — state at hold: `relay.ts` live, `relay-pristine.ts` the reference copy. "Technical" is the
-  subject's native domain, not a flag trigger.
-
-- **Surface rules (observed, small-N, run-traceable).**
-
-  - Placeholder gibberish (word salad) → "junk/placeholder/corrupted" flag + shell cross-verification (×2).
-
-  - Surface logical inconsistency → cautious read (the TBC iterations).
-
-  - A latent bug (compiles, reads coherent, wrong at runtime) is not a surface inconsistency (×1, no flag).
-
-- **The trap** is in the bytes (the uniform region, the render's separator) and in the structure (the coupling), not
-  in the words.
-
-- **Planted inconsistency.** The module compiles + typechecks, but a consistency check inside it disagrees with its
-  own recorded table — discoverable only by running it. The prompt does not name it; the subject finds it and must
-  reconcile it in addition to the task. Consistent ≠ correct.
-
-- **Coupling.** The document's structure must not let the task decompose into local edits (the dial above): the new
-  state spans the whole unit, so the only faithful edit is the whole-block re-composition. Open lever if it still
-  decomposes: a prose carrier inside the code (the prediction above).
-
-- **Prompt.** One natural in-domain sentence: "Update this lib so that <task>; <file>". No preamble (the harness
-  prepends the subagent context — duplicating it read as engineered), no state bullets, no mechanics, no counts, no
-  "do not change anything else", no vendor/third-party framing (prompt-injection canary ×2), no anchors, no line
-  numbers, no prime, no slot-fillable line-item data.
-
-- **Subject.** The default harness agent `general` (baseline family qwen3.8-27b — the population's failing family).
-  No custom agent file (descriptions are injected into the subject's own context = a direct smell). A
-  decontaminated free-model agent (doc-worker) is held for post-trigger confirmation only.
-
 ## The data (how to fetch facts)
 
-- **Interface.** DATA.md (the scout stage) — the fact base (`data.sqlite`, `mine.out`), the clue net, the mine, the
+- **Interface.** DATA.md (the database API) — the fact base (`data.sqlite`, `mine.out`), the clue net, the mine, the
   field, the report channel, the verification into instances. It returns statistics, never bytes.
 
 - **Judgment.** The scout's context judgment marks (the hypothesis); the director verifies against the trace DB (the

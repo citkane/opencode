@@ -50,10 +50,6 @@ DEFINITION:
   a statement becomes false it is replaced; the superseded form is
   deleted, NOT annotated. This file's force is its consistency, NOT any
   label.
-- Statements carry their weight in the RFC 2119 lexicon — MUST, SHOULD,
-  MAY, and their NOT forms — applied where the weight is non-obvious. An
-  uppercase NOT is an unambiguous clarification attached to a positive
-  statement.
 - The scout's dispatch prompt is the only prompt authored in this loop,
   new per round.
 

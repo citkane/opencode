@@ -10,7 +10,7 @@ between them.
 
 1. `BUG.md` — the bug, in the pre-PR state only.
 2. `TERMS.md` — the scope's vocabulary.
-3. `SCHEMA.md` — the data schema of the reproduction (top / middle / bottom).
+3. `SCHEMA.md` — the ETL data pipeline of the reproduction (extract / transform / load).
 4. `REASONING.md` — the current hypothesis and the state of the experiment; fluid.
 5. `bug-reproduction/scaffolding/SCAFFOLD.md` — the method of the current stage (the scout loop).
 6. `INCIDENTS.md` — the incident log.
@@ -23,6 +23,10 @@ It is a mechanism for the user to change the thinking mode of the model to suite
 The general pattern to match is "[verb] the fallacy [scope]" eg. consider the fallacy in relation to [task]
 A simple "consider the fallacy" will apply to the current contextual scope.
 This is different to a statement form, eg "[subject] is a fallacy" or "fallacy: [subject]", which is NOT a trigger.
+
+## Statement weight
+
+Statements carry their weight in the RFC 2119 lexicon (MUST / SHOULD / MAY, and their NOT forms) where non-obvious.
 
 ## Bad habits to be avoided
 
