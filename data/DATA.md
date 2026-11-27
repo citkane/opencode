@@ -1,5 +1,7 @@
 # DATA — the database API
 
+user note: This is a reminder that DATA must also accomodate: PRODUCTION interim analysis + INCIDENT report data - TBD later
+
 ## The database
 
 `data.sqlite` (this directory).

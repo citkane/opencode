@@ -1,30 +1,57 @@
 # BUG — the bug definition (pre-PR state)
 
+**Gate:** the bug is read with its categorisation: TAXONOMY (this
+directory).
+
 The object of the study, in the pre-PR state only. Every stage of the
 reproduction reads this before anything else: the bug is what the corpus
 reproduces, and no stage's work is meaningful without it.
 
-**Gate:** the bug is read with its categorisation: `TAXONOMY.md` (this
-directory) is part of the bug definition — the mental model over these
-facts. Read it with this file; the facts stay in this file, the
-abstraction language stays there.
+## The chain
 
----
+The chain is bimodal: everything above the functional boundary is computed
+(closed, enumerable, fact); everything below is observed (open, discovered
+in the data).
 
-**Scope.** The bug is a complex interrelationship between a number of catalysts
-and code errors. This section states what the bug is and where it is, in the
-pre-PR state only — it does not evaluate the fix. All line references are the
-pre-PR state: `origin/dev` @ `885df74024`, paths relative to
+    UNIT  (closed — the set is fixed by the code; pre-PR it is frozen)
+      │   a unit of the pre-PR harness (a root is a unit whose contract is
+      │   defective). 2-letter code; the code anchor(s) in dev
+      ▼
+    VARIANT  (closed per unit)
+      │   UNIT-COND; a computed split of the unit's contract input
+      │   (file/request properties, pre-model)
+      ▼
+    ══ FUNCTIONAL BOUNDARY ══  the producer ↔ consumer contact surface, the
+      │   model between. Not a level.
+      │   in:  the rendering (the producer's voice)
+      │   out: the model's copy (oldString / newString) — stochastic
+      ▼
+    SYMPTOM  (open — grows with the data)
+      │   the closed half: the variance catalogue (A/B/C/D)
+      │   the open half: the catalogue's gaps — codes earned by recurrence
+      │   bounded to the model's input side: what was copied, relative to
+      │   render/file
+      ▼
+    FACE  a projection, not a level
+          face = f(symptom, file bytes, matcher state) ∈ {error, corruption,
+          concealed}
+
+ATTRIBUTION: symptom ⇝ {(unit, variant)} — many-to-many.
+
+Closed-top, open-bottom: the inverse shape of a classifier. A new grouping
+earns a code when it recurs (the scout loop's promotion rule). A full trace
+reads left to right: `GS-CRLF → A8 → concealed` (the worked chain is BD-7).
+
+## Scope
+
+The bug is a complex interrelationship between a number of catalysts and
+code errors.
+
+Line references: `origin/dev` @ `885df74024`, paths relative to
 `packages/core/src` — `tool/plugin/edit.ts` (cited `edit.ts`),
 `tool/plugin/read.ts` (`read.ts`), `tool/plugin/grep.ts` (`grep.ts`),
-`ripgrep.ts`, `tool/read-filesystem.ts`. Entries carry stable IDs (`BD-…`) so
-the bug statement, the measurement appendix, and other parts of this
-document can reference them.
-Verification tags: **[code]** line-verified against the pre-PR source ·
-**[observed]** empirically observed (external tooling included) ·
-**[population]** backed by measured failure data from a population of real
-  sessions (external to this document) ·
-**inference (N=1)** derived, part-scope — not a whole-population claim.
+`ripgrep.ts`, `tool/read-filesystem.ts`. Entries carry stable IDs (`BD-…`).
+
 
 **Catalysts — ambiguous serialization (the producers hand the model a boundary it cannot decode)**
 
@@ -37,8 +64,8 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   `<line>: <content>`") with no executable inverse rule. [code]
   **[population]** gravity of the failure: in the measured population of
   failing sessions, every error row is a uniform +1 indent drift of the
-  sent lines against the file's lines — the decode habit this render
-  produces.
+  model's copy lines against the file's lines — the A1 run-keeping shape
+  (the +1 is the delimiter's width) this render produces.
 
 - **BD-2 · the grep preview render.** `grep` renders each preview
   `  Line N: <text>` (`grep.ts:54`) — the same ambiguity class, a second
@@ -52,8 +79,9 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   CRLF file → `"…\r\n"`, LF file → `"…\n"`, CR-only file → the *entire file
   as one line* (`"alpha\rbravo\rcharlie\r"`). Grep renders the row verbatim
   (`grep.ts:54`) and joins rows on `\n` (`grep.ts:61`): every preview line is
-  double-terminated — its own terminator plus the join's. A fourth split:
-  a row exceeding `MAX_LINE_CHARS` is character-sliced and re-encoded, then
+  double-terminated — its own terminator plus the join's. A fourth split
+  (GS-TRUNC): a row exceeding `MAX_LINE_CHARS` is character-sliced and
+  re-encoded, then
   a literal `...` appended (`ripgrep.ts:247-248`) — the terminator can fall
   off the cut (a single-terminated row, no blank-line artifact), and the
   ellipsis is a spawned byte that is not in the file. [code]
@@ -63,8 +91,9 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
 - **BD-4 · the artifact on every face, and the stray blank line as a spawned
   byte.** Every preview line is followed by a blank line (row terminator +
   join's `\n`) and the output ends with a trailing empty line; no stable
-  parseable form exists. The stray blank line is *inside the copy space*: a
-  model assembling a multi-line `oldString` from consecutive previews cannot
+  parseable form exists. The stray blank line (S-SP0) is *inside the
+  model's copy*: a model assembling a multi-line `oldString` from
+  consecutive previews cannot
   attribute it (file content vs render artifact — nothing on the surface
   says). Outcome branches on the pre-PR trailing tier
   (`findLineOccurrences`, `edit.ts:66-95`; code-traced): the blank included
@@ -76,16 +105,15 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   model's stochastic inclusion is inference — the render fact stands on its
   own]
 
-- **BD-5 · the trajectory split on file endings — one splice, different
-  spawned bytes.** LF: the blank-line artifact only; no foreign byte inside
-  the previewed content. CRLF: the artifact *plus* `\r` at the end of the
-  previewed content — the stray-terminator trajectory (the variance
-  catalogue's A8, the stray line-ending byte). CR-only: the artifact *plus*
-  the
-  whole file degrading to one preview line carrying `\r` bytes as content.
-  "The LF face is benign" does not hold: the artifact and the delimiter
-  ambiguity (BD-1/BD-2) are face-independent; the LF face's spawn simply
-  lacks the masked byte. [observed; see BD-3]
+- **BD-5 · the variant split on file endings — one splice, different
+  spawned bytes.** GS-LF: the blank-line artifact only (S-SP0); no foreign
+  byte inside the previewed content. GS-CRLF: the artifact *plus* `\r` at
+  the end of the previewed content — the stray-terminator trajectory (A8,
+  the stray line-ending byte). GS-CR: the artifact *plus* the whole file
+  degrading to one preview line carrying `\r` bytes as content. "The LF
+  face is benign" does not hold: the artifact and the delimiter ambiguity
+  (BD-1/BD-2) are face-independent; the LF variant's spawn simply lacks the
+  masked byte. [observed; see BD-3]
 
 **Code errors — the matcher engine (the 3-tier design, pre-PR)**
 
@@ -124,11 +152,11 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
   (`edit.ts:311-313`): whitespace-variant twins found only in a lower tier
   survive.
 
-  (f) **the declared match space has two deviations.** The matcher's own doc
+  (f) **the edit's contract has two deviations.** The matcher's own doc
   (`edit.ts:164-167`): "Matches against the LF view Read shows the model."
   (i) The mask (a) accepts bytes outside that view's whitespace contract;
   (ii) the `endingsOnly` bypass (`edit.ts:306-309`) raw-searches `source` —
-  a second, coexisting match space. Derived observation (inference, N=1):
+  a second, coexisting contract. Derived observation (inference, N=1):
   `x\r\ny` → `x\ny` on an LF file yields not-found, where the contract would
   say no-op.
 
@@ -203,7 +231,7 @@ Verification tags: **[code]** line-verified against the pre-PR source ·
 **The interrelationship — how the parts combine**
 
 The failure is born in the composition event — the model's decode of a
-render into a sent span. The code decides only the face:
+render into the model's copy. The code decides only the face:
 
 1. The catalysts (BD-1, BD-2) make the decode ambiguous on every face and
    every file.
@@ -216,8 +244,8 @@ render into a sent span. The code decides only the face:
    the gap between the model's believed bytes and the file's.
 5. The voice variance (BD-9) and the hint (BD-10) shape the recovery: the
    retry re-quotes through the same ambiguous render — the failure compounds
-   across retries (the population's consequence class: probe ladders, shell
-   escapes after errors — measured).
+   across retries (the population's consequence classes Q-LAD and Q-ESC —
+   measured).
 
 A realization's face (error / corruption / concealed) is a property of that
 realization, not a separate bug. One interrelationship, many faces.
