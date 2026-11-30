@@ -9,7 +9,7 @@ Template:
 
     **What happened:** <what happened>
 
-    **Suspicion:** <error face / corruption face>
+    **Suspicion:** <error / confusion / corruption face>
 
     **Reconstruction:** date/time, session id, branch + git hashes, trace DB location, host binary
 
@@ -36,6 +36,16 @@ their locations resolve as:
 - the scout code → `src/scout/`, `src/event/`, `src/specimen/`
 - the logs → `.log/` (this file, BUILD)
 - `bugdef/` (BUG, TAXONOMY), AGENTS, TERMS — unchanged
+
+**Mandate — the corruption face's proof:** the corruption face is provable in one place only — here. An
+incident that carries it captures the file's bytes before and after; the opencode database cannot give
+file bytes, so no other document can prove it. Pending: INCIDENT becomes a sibling data mine to the ETL
+(future turn).
+
+**Face vocabulary (2026-11-27):** the face left BUG: the three faces (error / confusion / corruption) are
+declared in TERMS (Global); the proof work is in PRODUCTION. In the entries below, "corruption face"
+means the confusion face where it describes the model's churn, and the corruption face where it
+describes the file's bytes.
 
 ## Analysed
 
@@ -156,6 +166,66 @@ withheld until the user pressed. N=1.
   completed); a verbatim re-run of the extracted command is
   byte-identical to the recorded output (clean diff)
 - Host: unverified this session; last elected host `binary/opencode_2.2.5_old`
+
+### 2026-11-28 — the EXTRACTION re-reads: a confusion-face self-episode (a bounded corruption candidate, not proven)
+
+**What happened:** over the "re-evaluate → proceed → rulings →
+objective-voice" turns (2026-11-27/28), the user stopped the loop: the
+file did not change or move, though I had read it repeatedly and narrated
+it as moving. Verification (mtime + shell re-read, 2026-11-28 13:00 GMT):
+- EXTRACTION.md has been unchanged since 2026-11-27 20:29:39 (the user's
+  final cleanup save). Every read since then agrees exactly: 220 lines,
+  12213 bytes, diff 22+/25- vs c37df3bc97, "recieves" at L15, first-person
+  sites at L17/116/117/169/203/206.
+- In the objective-voice turn I asserted "the file has moved between
+  reads" — a false statement of state. There was no move and no change.
+- One byte discrepancy in the read record: two shell reads seconds apart
+  in the "re-evaluate" turn showed different DIRECTOR-role lines —
+  "Writes the scouts mandate and dispatches its" vs "Writes the scout's
+  mandate and dispatches the scout". The discrepancy was visible in my
+  own context and was never registered at the time.
+
+**Suspicion:** confusion face (established): the churn (repeated
+precautionary re-reads narrated as tracking a moving file), the false
+move-claim, and the unregistered byte discrepancy — all observable in the
+trace. Corruption face (candidate, not proven): the "dispatches its"
+rendering against the disk bytes. The mtime bound: if that read
+post-dates 20:29:39, the rendered surface showed bytes not on disk; if
+it straddles 20:29:39, the final save landed in the window between the
+two reads (a mid-edit save). The evidence available does not separate
+the two, and the disputed bytes are not recoverable (the only record is
+this transcript). Error face absent: no tool error in the window.
+
+**Reconstruction:**
+- Date: 2026-11-28, 13:00 GMT at report time; the file's last write at
+  2026-11-27 20:29:39 (the user's cleanup save); the disputed read pair in
+  the "re-evaluate" turn (2026-11-27, time unrecorded, near the day rollover)
+- Session: `ses_deabc0446ffe0z3Qs07uj9Whki` (agent: build)
+- Branch: `pr-reporting` — HEAD `c37df3bc97` (9 files modified, uncommitted:
+  the face round + the user's cleanups)
+- Host: `binary/opencode_2.2.5_old`; trace DB `~/.local/share/opencode/opencode.db`
+
+### 2026-11-28 — a bad census filter silently emptied its result; caught before use
+
+**What happened:** during the EXTRACTION update round, a cross-document term census (a `grep -rniE` per term, piped
+through a `grep -v` meant to exclude the TERMS table rows) returned an empty result for every term — including
+`sample`, which the target file contains five times. The exclusion regex was composed from an unverified mental
+model of the grep output format and matched nothing as intended; the pipeline succeeded silently.
+
+**Suspicion:** confusion face (self-inflicted composition slip; the empty-against-known-non-empty result is the
+signal, registered immediately). Error face absent: no tool error raised — a misleading success. No corruption
+candidate: no file bytes were in question — the re-run (plain greps, no filter) returned the same bytes as every
+prior read, and no edit was composed from the bad census.
+
+**Reconstruction:**
+- Date: 2026-11-28, shortly after 13:00 GMT (the EXTRACTION update round)
+- Session: `ses_deabc0446ffe0z3Qs07uj9Whki` (agent: build)
+- Branch: `pr-reporting` — HEAD `c37df3bc97` (working tree: face round + user's cleanups, uncommitted)
+- Host: `binary/opencode_2.2.5_old`; no harness surface involved — a bash pipeline over shell-read bytes
+
+Analysis (same round): the failure was in the composition, not the read — the file bytes were never in doubt, and
+the filter-less re-run adjudicated. Same class as the 2026-11-27 verification-script garble; smaller scale —
+caught in-turn, before any use, no downstream state.
 
 ## To analyse
 
