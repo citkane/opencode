@@ -22,12 +22,12 @@ code line.
 
 ## GS variants (the computed input split)
 
-| variant | input | spawned bytes | symptom | typical face |
+| variant | input | spawned bytes | symptom | typical outcome |
 |---|---|---|---|---|
-| GS-LF | LF file | `\n\n` between previews; a trailing `\n` after the last | S-SP0 (phantom blank) | error (corruption per BD-4's branch) |
-| GS-CRLF | CRLF file | the artifact + a `\r` at the end of each previewed content line | A8 (stray `\r`) or S-SP0 | concealed |
-| GS-CR | CR-only file | the whole file as one line carrying `\r` bytes as content | A8 (interior) or degenerate | concealed |
-| GS-TRUNC | a row > `MAX_LINE_CHARS` | a single-terminated row (the terminator falls off the cut); a literal `...` appended | the ellipsis as a spawned byte | error if copied |
+| GS-LF | LF file | `\n\n` between previews; a trailing `\n` after the last | S-SP0 (phantom blank) | not-found (wrong-region edit per BD-4's branch) |
+| GS-CRLF | CRLF file | the artifact + a `\r` at the end of each previewed content line | A8 (stray `\r`) or S-SP0 | the stray `\r` lands (BD-7); the re-read re-illusions it |
+| GS-CR | CR-only file | the whole file as one line carrying `\r` bytes as content | A8 (interior) or degenerate | the `\r` bytes land as content (BD-7) |
+| GS-TRUNC | a row > `MAX_LINE_CHARS` | a single-terminated row (the terminator falls off the cut); a literal `...` appended | the ellipsis as a spawned byte | not-found if copied |
 
 The other units' variants are enumerated as their symptoms get attributed
 (RS: path × endings; MT: mask direction; the delimiter units: tab/space

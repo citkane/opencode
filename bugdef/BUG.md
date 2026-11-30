@@ -31,16 +31,12 @@ in the data).
       │   the open half: the catalogue's gaps — codes earned by recurrence
       │   bounded to the model's input side: what was copied, relative to
       │   render/file
-      ▼
-    FACE  a projection, not a level
-          face = f(symptom, file bytes, matcher state) ∈ {error, corruption,
-          concealed}
 
 ATTRIBUTION: symptom ⇝ {(unit, variant)} — many-to-many.
 
 Closed-top, open-bottom: the inverse shape of a classifier. A new grouping
 earns a code when it recurs (the scout loop's promotion rule). A full trace
-reads left to right: `GS-CRLF → A8 → concealed` (the worked chain is BD-7).
+reads left to right: `GS-CRLF → A8` (the worked chain is BD-7).
 
 ## Scope
 
@@ -88,7 +84,7 @@ Line references: `origin/dev` @ `885df74024`, paths relative to
   [code + observed on system rg 15.2.0; the running host is confirmed
   pre-PR]
 
-- **BD-4 · the artifact on every face, and the stray blank line as a spawned
+- **BD-4 · the artifact on every variant, and the stray blank line as a spawned
   byte.** Every preview line is followed by a blank line (row terminator +
   join's `\n`) and the output ends with a trailing empty line; no stable
   parseable form exists. The stray blank line (S-SP0) is *inside the
@@ -97,10 +93,10 @@ Line references: `origin/dev` @ `885df74024`, paths relative to
   attribute it (file content vs render artifact — nothing on the surface
   says). Outcome branches on the pre-PR trailing tier
   (`findLineOccurrences`, `edit.ts:66-95`; code-traced): the blank included
-  and the file's lines adjacent → hard not-found (error face); the same
+  and the file's lines adjacent → hard not-found (the matcher rejects); the same
   content pair present elsewhere with a real blank between → a wrong-region
-  edit (the corruption face: it completes without an error and the file's
-  bytes change); the file has exactly one real blank
+  edit: it completes without an error and the file's bytes change; the file
+  has exactly one real blank
   between them → attribution irrecoverable in either direction. [code; the
   model's stochastic inclusion is inference — the render fact stands on its
   own]
@@ -111,8 +107,8 @@ Line references: `origin/dev` @ `885df74024`, paths relative to
   the end of the previewed content — the stray-terminator trajectory (A8,
   the stray line-ending byte). GS-CR: the artifact *plus* the whole file
   degrading to one preview line carrying `\r` bytes as content. "The LF
-  face is benign" does not hold: the artifact and the delimiter ambiguity
-  (BD-1/BD-2) are face-independent; the LF variant's spawn simply lacks the
+  variant is benign" does not hold: the artifact and the delimiter ambiguity
+  (BD-1/BD-2) are variant-independent; the LF variant's spawn simply lacks the
   masked byte. [observed; see BD-3]
 
 **Code errors — the matcher engine (the 3-tier design, pre-PR)**
@@ -129,9 +125,9 @@ Line references: `origin/dev` @ `885df74024`, paths relative to
   match passes → the splice writes the model's bytes → the file's trailing
   whitespace is deleted without an error (the headline of #62211); (ii) **accept**:
   the model carries a byte the file lacks (stray `\r`, spaces) → the match
-  passes → the model's byte lands. Direction (ii) is the trajectory that
-  concealed the CRLF/CR spawns (BD-5): pre-PR, the leak never surfaced as an
-  error face — nothing in the loop signalled it.
+  passes → the model's byte lands. Direction (ii) is the trajectory on which
+  the CRLF/CR spawns landed unobserved (BD-5): pre-PR, the leak never surfaced
+  as an error — nothing in the loop signalled it.
 
   (b) **`contentEnd`** (`edit.ts:79`): a lone `\r` is excluded from the
   region end while the comparison absorbs it — one mechanism, two
@@ -167,7 +163,7 @@ Line references: `origin/dev` @ `885df74024`, paths relative to
   (`withRegionEndings`, `edit.ts:112-124`; the replace closure
   `edit.ts:184-185`). The mask's accepted bytes (BD-6a-ii) are the bytes
   that land; its dropped bytes (BD-6a-i) are the file's trailing whitespace
-  that dies. Both sides are necessary for the corruption faces. [code]
+  that dies. Both sides are necessary for the file-byte change. [code]
 
   Traced downstream (the pre-PR functions, observed): when the region's
   *last* line carries a spawn byte (BD-5, CRLF), the verbatim write places
@@ -231,12 +227,12 @@ Line references: `origin/dev` @ `885df74024`, paths relative to
 **The interrelationship — how the parts combine**
 
 The failure is born in the composition event — the model's decode of a
-render into the model's copy. The code decides only the face:
+render into the model's copy. The code decides only the outcome:
 
-1. The catalysts (BD-1, BD-2) make the decode ambiguous on every face and
+1. The catalysts (BD-1, BD-2) make the decode ambiguous on every variant and
    every file.
 2. The spawns (BD-3–BD-5) add bytes the model cannot attribute — the stray
-   blank line on every face; `\r` on the CRLF and CR faces.
+   blank line on every variant; `\r` on the CRLF and CR variants.
 3. The mask (BD-6a) converts the accept direction into concealment — the
    CRLF/CR spawns never surface as errors pre-PR — and the drop direction
    into deletion without an error (#62211).
@@ -247,5 +243,5 @@ render into the model's copy. The code decides only the face:
    across retries (the population's consequence classes Q-LAD and Q-ESC —
    measured).
 
-A realization's face (error / corruption / concealed) is a property of that
-realization, not a separate bug. One interrelationship, many faces.
+A realization's outcome is a property of that realization, not a separate
+bug. One interrelationship, many outcomes.

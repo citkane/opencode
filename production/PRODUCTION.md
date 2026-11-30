@@ -32,6 +32,19 @@ index them.
 
 The ETL pipeline is under construction, and the production stage awaits it's completion.
 
+## The faces
+
+The vocabulary is in TERMS (Global): the three face rows under `face`. The proof work — where each face
+is proven:
+
+- **error** — the harness: the error is logged in the trace. No judgment needed.
+- **confusion** — the trace: the churn is observed; captured and proven at the byte level.
+- **corruption** — the file: proven in one place only — INCIDENT — by the file's bytes captured before/after;
+  the opencode database cannot give file bytes, so the load (trace-sourced) cannot prove it.
+
+A realization lights a subset, not one: the faces are independent evidence channels, and the loop looks
+for each separately.
+
 ## The modes (the vocabulary of the realizations)
 
 | mode | code | face | verification |
@@ -43,10 +56,10 @@ The ETL pipeline is under construction, and the production stage awaits it's com
 | M4 | A7 | error (bare) | a sent line carries the prefix (scripted-only) |
 | M7a | S-SP0 | corruption | the file byte-audit — no error to observe |
 | M11 | A3 | corruption | the file byte-audit |
-| A8 | A8 | concealed | an audit that knows to look — unobservable in the data |
+| A8 | A8 | corruption | an audit that knows to look — unobservable in the data |
 | M10 | S-LDC | corruption | copied the sibling's lead vs drafted freely (judgment) |
-| M8 | Q-LAD | — | every rung is a new composition event |
-| M9 | Q-ESC | — | the audit allowlist composed from the same ambiguous read |
+| M8 | Q-LAD | confusion | every rung is a new composition event |
+| M9 | Q-ESC | confusion | the audit allowlist composed from the same ambiguous read |
 
 The gravities (which shapes dominate, the noisy floor, the non-contract classes) are population claims — stale at
 data genesis; they re-derive when the population is true.
@@ -85,6 +98,10 @@ The task verb determines the composition mechanic a sentence invokes.
 
 - **Judgment.** A mark is a hypothesis; its acceptance makes it a fact. Verdicts are recorded here, never written
   back into DATA.
+
+- **The faces' data flow.** The trace holds error (the logged event) and confusion (the churn: model text +
+  tool events); it does not hold file bytes. The load carries the two trace-observable faces; corruption is
+  the audit's verdict — proven by INCIDENT's before/after byte-capture.
 
 ## Fallacy scope
 
