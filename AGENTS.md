@@ -18,7 +18,9 @@ to iteself and the buggy code in the pre-PR branch. Information may be learned f
   of a unit/group may only converge as a whole state towards the end of a plan(s).
 - The documents carry only declarations of their logic; process meta content, eg. logs, deferrals, debt,
   history, etc belongs in BUILD
-- WHEN to save to BUILD is an evaluative decision; "Is the scope change loadbearing or transitive (in-flight)?";
+- Agents NUST NOT save to log after every turn. WHEN to save to BUILD is an evaluative decision; 
+  "Is the scope change loadbearing or transitive (in-flight)?"; Log messages must be succinct and load bearing:
+  "Is this required for the next session, or is it just housekeeping notes?"
 - Every term is declared once in TERMS; every use of it resolves through the load order.
 - The documents MAY carry explicit user notes in the format "user note: [note]"; these are to be
   comprehended, but NOT to be edited unless by explicit instruction. Work may proceed to resolve the
@@ -94,3 +96,13 @@ host is verified with the user at session start.
   analyzing an incident.
 - The pre-PR and post-PR sources are the branches of this repository — `dev`, `edit-contract`
   (`29b11c0b98`); read them with `git show <branch>:<path>`.
+
+##  Reconstruction note — the tool span in the current harness:
+
+the legacy tool-span table (`session_part`, rows of `type='tool'`) is no longer written in the opencode DB after
+2026-11-24 16:14. The current harness carries the tool span in `session_message`: `type='assistant'` 
+messages, `content` blocks of `type='tool'`, each with `state` = {status, input, metadata, content} —
+`input` is the submitted tool arguments byte-for-byte (a submitted edit's oldString is recoverable),
+`content` is the tool's result text, `status` is completed / error. Session metadata (id, model,
+agent) is in `session_v2`. Verified 2026-11-26.
+

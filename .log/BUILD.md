@@ -5,6 +5,9 @@
 ### Build state
 
 - the AUDIT: pre-existing seed documents to be audited for consistency and improved.
+  Constraint (user, 2026-11-30): git history is stale and is not a reference for the audit; the
+  references are the working tree, the documents, and the branch state read via git show per AGENTS.
+  An intent question that history would have answered goes to the user.
 
 - the BUILD:  Build to be started after the audit.
 
@@ -14,6 +17,10 @@
 
 - The ETL data is at genesis: data.sqlite is schema-only; the population candidates are determined by the loop, and
   the ETL pipeline begins.
+- Host: opencode_2.2.5_old (pre-PR, dev @ 885df74024) elected at session start 2026-11-30T18:36Z. binary/ holds the
+  old host only; the post-PR host is unbuilt.
+
+### Log
 
 ## The meta-framing
 
@@ -290,16 +297,20 @@ Complete when:
 - every entry is pending and reflected in REASONING 
 - the recorded conclusions are all marked as stale
 
-### The plan (the TRANSFORM implementation)]
+## The plan (the TRANSFORM implementation)]
 The director recieves the candidate data population, and makes reasoned decisions over each one.
 This is a reasoning filter - is the candidate a real bug manifestation or not.
 
 Once the candidates are filtered, the director will reason over the abstractions and categorisation that may
 be required to inform the LOAD, and the results are passed forward.
 
-Staged; the stages are to be planned.
+Proof of the symptoms, and their TAXONOMY based vocubulary can be drived here, and form part of the LOAD, which
+will take into account the mappings to trace back to the source code root causes. (also part of the "stale" mechanism)
 
-### The plan (the LOAD implementation)
+If more vocabulary is discovered in the PRODUCTION process, it is passed back here for processing, and REASONING
+is updated here.
+
+## The plan (the LOAD implementation)
 
 The LOAD creates the consumable data in its final form, and provides the data retrieval mechanism for PRODUCTION.
 The schema for load MUST be optimally considered to satisfy the complex forms of data analysis that will be needed
@@ -309,7 +320,7 @@ This is where the fallacy is extremely pertinent - this is a yet unknown end poi
 means, and the means requires knowledge of this end in order to be be optimally built. The build process must thus be
 muti-stepped, multi-layered on NOT focussed on unit consistency, but rather on evolution towards consistency of the whole.
 
-### The plan (the PRODUCTION implementation, staged)
+## The plan (the PRODUCTION implementation, staged)
 
 This will be a heavily collaborative stage between agent and the user. DATA (from the LOAD) will be the source of truth to
 test various hypotheses about what the optimal way to reproduce the bug could be.
@@ -325,16 +336,16 @@ Examples of hypotheses:
   word.
 - Complex reasoning over large blocks of varying indent code will cause the model to choose a bad oldString anchor, and trigger confusion. 
 
-### The plan (the SKILLS and CODE)
+## The plan (the SKILLS and CODE)
 
 Once the logic has found consistency, the code implementation must be considered. This will be two stages:
 
-#### SKILLS stage
+### SKILLS stage
 
 Every domain will have an associated opencode skill file. The skill will be used as a bridge between logic and code.
 Skill files will be written in favour od the engineering dialect - strongly technical, accurate and terse.
 
-##### Post skill logic document simplification
+#### Post skill logic document simplification
 After the skill is complete, the logic file may be relieved of redundant duties, and its prose simplified in favour of a call
 to the skill. The logic remains complete - but the code call implicitly fills in the blanks by semantics and functionality.
 
@@ -342,7 +353,7 @@ Example:
 DATA defines the schema and declares the endpoint contracts - the DATA skill holds the data source locations, and the sql queries / code calls / protocols required
 for the data to flow.
 
-#### CODE stage
+### CODE stage
 Supporting code is DDD by design, and written by clean code standards. It is located under the `/src` directory in a reasoned sub-folder structure.
 All names, terms, comments are hinged on TERMS and the logic that the code supports.
 

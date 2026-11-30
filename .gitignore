@@ -1,2 +1,3 @@
 __pycache__/
 incidents/captures/
+data/data.sqlite

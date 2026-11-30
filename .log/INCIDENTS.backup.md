@@ -62,9 +62,9 @@ grep render's join.
 The mechanism, from source (verified byte-identical to the host in use): ripgrep splits at the file's line lengths
 and the row text carries its own terminator (`ripgrep.ts:268`); grep renders the preview row with that terminator
 (`grep.ts:54`); `lines.join("\n")` (`grep.ts:61`) is where the join's `\n` is born. Pre-PR, the LF face: every
-preview is double-terminated and the blank line sits inside the copy space, unattributed on the surface (BD-3,
-BD-4) — the file's line boundaries stand in the subject's context as hard breaks. The read render supplies the
-delimiter space whose width is the run-keeping +1 (BD-1).
+preview is double-terminated and the blank line sits inside the copy space, unattributed on the surface (GS — the carry and join,
+the stray-blank artifact) — the file's line boundaries stand in the subject's context as hard breaks. The read render supplies the
+delimiter space whose width is the run-keeping +1 (RD).
 
 For:
 
@@ -252,8 +252,8 @@ read-outs. The round ended with the reflow committed.
 ### 2026-11-25 — session-start read render corrupted a line break; an edit composed from it failed
 
 **What happened:** in the "update BUG.md with the deep-dive findings" round,
-the fourth of four edits (the BD-10 second-lenient-surface addition) failed
-with not-found. The oldString was composed from the BD-10 region as rendered
+the fourth of four edits (the MH second-lenient-surface addition) failed
+with not-found. The oldString was composed from the MH region as rendered
 by a `read` tool call at session start; that render carried the line break at
 "…`edit.ts:89`) — the" / "hint can vote lines…". The file's actual bytes —
 verified with shell tools against both the working tree (`sed` + `cat -A`)
@@ -262,7 +262,7 @@ and the committed HEAD (`git show`) — carry it at "…`edit.ts:89`) —" /
 file never held; the edit composed from it failed. The error's own
 "closest lines" render was not trusted; the region was re-fetched via shell
 and the edit retried against the verified bytes (succeeded). The other three
-edits of the same round (BD-3, BD-7, AGENTS load order) landed against
+edits of the same round (GS, MT, AGENTS load order) landed against
 regions whose renders matched the bytes.
 
 **Suspicion:** corruption face — the harness's own read surface rendered a
@@ -741,5 +741,76 @@ landed. Corruption face absent: the bytes were as composed; the removal is a use
 - Host: `binary/opencode_2.2.5_old` (the only host present; not verified with the user this session)
 - Captures: `incidents/captures/DATA.md-2026-11-30T000348Z` (pre-write — the three deferral sites are in it; the
   user's current file is clean)
+
+**Status:** pending
+
+### 2026-11-30 — audit turn: three BUG edits composed from the read render failed not-found; the decode absorbed
+the render's delimiter into the content's lead (a uniform +1 drift)
+
+**What happened:** the turn ran the pointer audit (every code reference in BUG + TAXONOMY checked against
+`dev` @ `885df74024` via `git show`); five files were edited through the harness edit tool. Of the 8 edits to
+BUG.md, 3 failed not-found. Each failed oldString spanned a line break and carried the next line's leading
+whitespace; the byte audit of the pre-edit capture (`cat -A`) shows the file's lines carry 2 leading spaces
+where the copy carried 3. The read render's own delimiter (`NNN: ` — colon + space) was absorbed into the
+content's leading run at decode: the boundary is not recoverable by pattern, the model is the only decoder
+(RD), and the drift is exactly the width of the delimiter — a uniform +1 run-keeping drift.
+Recovery: the error face re-rendered the closest lines in the same ambiguous notation (the missHint,
+`edit.ts:238`); the retries used shorter mid-line anchors that sidestep the boundary judgment, and all 3
+landed.
+
+**Suspicion:** error face (3 not-found tool errors, the harness's own message; the matcher rejected the
++1-drifted copy at every tier — leading whitespace is outside every tier's tolerance, so the failure was
+loud). Confusion face bounded: the diagnosis came from the tool's re-render and the capture, not from churn.
+Corruption face absent: the 3 failed edits wrote nothing, and the post-edit byte diff against the captures
+shows exactly the intended changes and nothing else. N=1 per failure; the shape (delimiter absorbed into the
+lead, +1) matches the run-keeping shape of a uniform +1 drift.
+
+**Reconstruction:**
+- Date: 2026-11-30, ~19:25 UTC at report time; the failed edits ~19:07 UTC (the audit's edit batch), the byte
+  audit ~19:22 UTC
+- Session: `ses_dd2454027ffe233Ka5A1CC21Pv` (the current session)
+- Branch: `pr-reporting` — HEAD `34de2d8668` (uncommitted: the reset-build working tree + this turn's edits)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`; the 3 failed
+  oldStrings are recoverable from there byte-for-byte)
+- Host: `binary/opencode_2.2.5_old` (elected and verified with the user at session start)
+- Captures: `incidents/captures/BUG.md-2026-11-30T190106Z` (pre-edit; its lines 144–148 under `cat -A` show the
+  2-space lead), plus same-timestamp captures of TERMS.md and TAXONOMY.md, and the BUILD.md captures
+  `…183808Z`, `…184930Z`, `…191457Z` (the turn's edit sequence)
+
+**Status:** pending
+
+### 2026-11-30 — reflow turn: the 121-char line-wrap edit was delivered to the model as not-found, while the
+persisted record shows a single completed call with the intended patch applied
+
+**What happened:** during the 120-column reflow of BUG.md, the length check caught one 121-char diagram line and
+an edit was issued to wrap it (split into two `│` continuation lines). The tool result delivered to the model was
+a not-found error (attested in-conversation immediately after the call; the delivered payload itself is not
+persisted — see Suspicion). The immediate shell byte-read (`sed -n '14,21p' | cat -A`) showed the file already in
+exactly the post-edit state. The turn then re-verified the whole (length check clean; word-stream diff against
+the pre-reflow capture shows only structural markers): the reflow is complete and correct on disk.
+
+**Suspicion:** tool-span fidelity / state-machine divergence on the running harness (pre-PR host — the class this
+domain exists to catch). The persisted record of the single call is unambiguous success: status=completed,
+ERROR=None, result text "Edited bugdef/BUG.md (1 replacement)", metadata patch exactly the intended +2/−1, input
+bytes exact (no decode drift). The delivered error text is not persisted in any medium: no error block, no
+user-side row, no `session_part` row (0 rows for this session), no `event` row (table empty), no log line (the
+provider request body is not logged; the 121-char fragment occurs nowhere in `opencode.log`). The delivered
+payload is therefore unrecoverable, and the evidence cannot distinguish "an error was delivered for a successful
+call" from "a success was delivered and mis-attested" — but the recorded state machine says success either way,
+and the file bytes are correct. Control: failed edits DO persist (the three seq-313 not-founds of the earlier
+entry are recorded with status=error and full messages), so the absence of an error record here is informative,
+not a non-persistence artifact. N=1.
+
+**Reconstruction:**
+- Date: 2026-11-30, the edit at 21:58:57–21:59:00 UTC (DB times 1796075937085 → 1796075940004)
+- Session: `ses_dd2454027ffe233Ka5A1CC21Pv` (the current session)
+- Branch: `pr-reporting` — HEAD `34de2d8668` (uncommitted working tree)
+- Trace DB: `~/.local/share/opencode/opencode.db` — the v2 family (`session_v2`/`session_message`/`session_part`);
+  user-confirmed 2026-11-30 that this session runs on the new tables. `session_message` blobs are the only
+  storage populated for this session (`session_part` 0 rows, `event` 0 rows, `session_inbox` 0 rows) — the block
+  is the single edit in the seq-1157 message; full state dump at `/tmp/opencode/audit/assistant40.json`
+- Host: `binary/opencode_2.2.5_old` (pre-PR, elected and verified at session start)
+- Captures: `incidents/captures/BUG.md-2026-11-30T215545Z` (pre-reflow; the 121-char line intact),
+  `incidents/captures/TAXONOMY.md-2026-11-30T215545Z`
 
 **Status:** pending
