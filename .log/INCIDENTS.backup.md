@@ -814,3 +814,339 @@ not a non-persistence artifact. N=1.
   `incidents/captures/TAXONOMY.md-2026-11-30T215545Z`
 
 **Status:** pending
+
+### 2026-12-01 — a verification grep composed from an unverified mental model of escape handling silently
+matched everything; caught before use
+
+**What happened:** after the near-term plan was written into `.log/BUILD.md`, the post-edit verification ran a
+trailing-whitespace / CR check over the diff's added lines: `grep -E ' \$$|\r'` piped from `cat -A`. POSIX
+grep treats `\r` as a literal `r` (it even emitted its "stray \ before r" warning) — the pattern reduced to
+"any line containing r", every added line printed, and the output would have been read either as a mass
+failure or, had the stream been filtered further, as a clean pass. The output's own anomaly (every line
+printed, plus the warning) registered the check as bad; the corrected re-run (a trailing-whitespace class
+over the whole file, a CR-byte count) adjudicated: no trailing whitespace on any line added this turn (the
+lines carrying it pre-existed elsewhere in the file), 0 CR bytes. The two-hunk diff against the pre-edit
+capture — the primary verification — was clean. Same class as the 2026-11-28 census-filter entry (composition
+from an unverified mental model of the tool's semantics; the misleading-success signature) and the
+2026-11-27 verification-script entry. Caught in-turn, before any use; no downstream state. N=1.
+
+**Suspicion:** confusion face (bounded — the anomaly was registered immediately and the check re-run). Error
+face absent as a tool error — the grep exited 0; the misleading success is in its output. Corruption face
+absent — the file's bytes were adjudicated by the clean diff against the pre-edit capture; the bad check
+operated on the diff's output, not on file bytes.
+
+**Reconstruction:**
+- Date: 2026-12-01, 00:20–00:22 UTC
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (the newest in the trace DB; this session)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree + this turn's
+  BUILD.md edit)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Capture: `incidents/captures/BUILD.md-2026-12-01T001950Z` (pre-edit; the post-edit diff against it carries
+  exactly the two intended hunks)
+
+**Status:** pending
+
+### 2026-12-01 — the turn-1 proof churn: a repeated precedence slip, a test-side expectation fault, and a
+misleading audit pipeline
+
+**What happened:** the turn-1 acceptance (the synthetic proof of the fixed point) ran three times. Run 1
+crashed in the phase-3 append: `fh.write("…").format(F2, C12)` — the `.format` bound to `write`'s return
+value (an int), not the string (precedence); checks 1–16 had passed. Run 2, after the fix, failed check 21 —
+a test-side expectation fault: the test demanded prose for a node (C9) the test itself never wrote; the
+mechanism was right (checks 17–20 passed). The fix modeled the real domain (the node's prose written at
+commit time) and added the frozen-block assertion; in composing that fix I re-introduced the *identical*
+precedence pattern (`fh.write("…").format(C9)`) and corrected it in the next edit, before any run. Run 3:
+PASS, 22 checks. Separately, the first byte-audit was composed as an `&&`-chained pipeline whose
+`grep '^<'` exited 1 on an intentionally deletion-free diff, silently breaking the chain; the output was
+additionally mangled by the display layer (the `<`-prefixed lines swallowed), leaving an ambiguous
+trailing-whitespace signal. The byte-exact re-verification (`cat -A` over the diffs) adjudicated: every
+touched file exactly as composed — no whitespace-only lines, 0 CR bytes, exactly the intended hunks.
+
+**Suspicion:** confusion face (established): the churn (three runs, two failures) and — load-bearing — the
+repeated bug: the precedence slip fixed in the phase-3 append was re-composed, verbatim, in the C9 append
+within the same turn, caught by my own eyes between edits rather than by a run. Same class as the
+2026-11-27 verification-script entry and the 2026-12-01 grep-escape entry: composition from an unverified
+mental model of the primitive's semantics instead of the verified shape in context. Error face (the bug's
+face) absent: the two tracebacks were my own script's honest failures through a clean channel (the shell
+reported them truthfully; no harness surface involved). Corruption face absent: the byte audits against the
+turn-start captures show the files exactly as composed. N=1.
+
+**Reconstruction:**
+- Date: 2026-12-01, 00:45–00:57 UTC (turn 1 — the shared fixed point)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree + turns 1's changes)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `incidents/captures/DATA.md-2026-12-01T004505Z`, `…/BUILD.md-2026-12-01T004505Z`,
+  `…/.gitignore-2026-12-01T004505Z`, `…/INCIDENTS.backup.md-2026-12-01T004505Z` (turn start); the post-edit
+  byte-exact diffs against them are clean
+
+**Status:** pending
+
+### 2026-12-01 — the re-layering turn: the write-format precedence bug re-composed a third time; two test
+expectations written against a wrong mental model of the mechanism
+
+**What happened:** the fixed-point re-layering (the pointer graph split from the stale feature) was
+mechanically clean — the 22-check acceptance passed on the first run under the new modules. The churn was in
+the new unit tests' first run: one error, two failures. The error was the `fh.write("…").format(e, f, c)`
+precedence bug — the same defect fixed twice in `proof.py` earlier this session (the 2026-12-01 proof-churn
+entry), re-composed verbatim in the new test file, caught by the interpreter's traceback. The two failures
+were test-side expectation faults against a wrong mental model of the mechanism — the mechanism was right
+both times: `active_read` correctly returns the newly committed node alongside the prior active set (the
+expectation asserted the prior set only), and `drop_prose` correctly leaves a no-uid heading block standing
+when all uid blocks are deleted (the expectation asserted the whole document empties). The tests are what
+caught the drift — the value of the unit layer the re-layering introduced. After the test-side fixes: 15
+tests OK, 22 acceptance checks PASS, the real DB reads clean.
+
+**Suspicion:** confusion face (established): the churn (a first-run error + two failures) and — load-bearing
+— the repeated bug: the third composition of the identical precedence slip within one session, now in a
+different file, caught by a run rather than by my own eyes (in turn 1 the second occurrence was caught
+between edits; this one was not, until the traceback). Same class as the 2026-11-27 verification-script and
+2026-12-01 proof-churn entries: composition from an unverified mental model of the primitive's semantics
+instead of the verified shape in context. Error face (the bug's face) absent: no harness tool error — the
+traceback and the FAILs were my own tests' honest failures through a clean channel. Corruption face absent:
+the byte-exact diffs against the turn-start captures show every file exactly as composed. N=1.
+
+**Reconstruction:**
+- Date: 2026-12-01, 01:21–01:29 UTC (the fixed-point re-layering turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree + turns 1 and the
+  re-layering)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `incidents/captures/data_DATA.md-2026-12-01T012100Z`, `.log_BUILD.md-…T012100Z`,
+  `src_README.md-…T012100Z`, and the old `src/data/stale/` package files (graph.py, proof.py, __init__.py)
+  under the same timestamp; the post-edit byte-exact diffs against them are clean; the old package is
+  preserved in those captures (it is not in git — untracked)
+
+**Status:** pending
+
+### 2026-12-01 — the functional-test restructure: the test's own `_append_prose` merged prose blocks; the
+mechanism honoured the contract, the test was fixed
+
+**What happened:** during the `proof.py` restructure (a 22-check grab-bag → a clearly-structured functional
+test of the span), the restructured test failed on first run (unit 3): `_prose_carries(C9)` returned False.
+Debugged with a standalone reproduction: the test's `_append_prose` wrote the appended block with no leading
+blank line, so it merged with the preceding block into one contiguous non-blank run. The prose contract
+(data-0003) says a block is a contiguous run of non-blank lines, so `drop_prose` correctly treated the merged
+run — carrying the step-back's uids (syn-0008/0009) *and* the sibling (syn-0007) and the successor
+(syn-0010) — as one block and deleted it whole. The mechanism honoured the contract; the test produced
+malformed prose. The fix: `_append_prose` prepends a blank line to separate the append from the existing
+content. After the fix: the functional test passes; 15 unit tests pass. A first debug attempt was incomplete
+(it created the nodes, but a conditional step-back was a no-op because the prose file did not exist yet),
+superseded by the full reproduction. N=1.
+
+**Suspicion:** confusion face (bounded): the churn (a first-run failure, an incomplete first debug, then the
+full reproduction) and the root cause — `_append_prose` composed from an unverified mental model (append =
+write the block's lines) instead of the verified prose contract (blocks are blank-line-separated). The
+"unexpected blank lines" evaluation question is a positive: the defect was a *missing* blank-line separator.
+Error face (the bug's face) absent: no harness tool error — the assertion failure was my own test's honest
+failure through a clean channel. Corruption face absent: the byte-exact diffs against the turn-start captures
+show every file exactly as composed. Same class as the 2026-12-01 re-layering entry (composition from an
+unverified mental model of the primitive's semantics). N=1.
+
+**Reconstruction:**
+- Date: 2026-12-01, 01:41–01:52 UTC (the redundancy + functional-test restructure turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree + turns 1, the
+  re-layering, and this turn)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `incidents/captures/src_data_proof.py-2026-12-01T014123Z` (pre-restructure) and the six other
+  target files under the same timestamp; the defect was in the restructured `proof.py` (this turn's work),
+  fixed in the current file
+
+**Status:** pending
+
+### 2026-12-01 — the strip verification: the trailing-whitespace grep pattern `[ \t]` matched a literal
+`t` — eight false-positive hits, diagnosed by `cat -A`, re-checked with the correct class
+
+**What happened:** in the final verification of the anti-pattern strip (11 files stripped, `proof.py` moved
+to `tests/test_step_back_cycle.py`, the three unratified data-domain decisions stepped back on the real
+DB), the trailing-whitespace check `grep -cE '[ \t]+$'` reported hits in six files (eight lines).
+Identification via `grep -nE ... | cat -A` showed no whitespace before the line ends: every flagged line
+ended in the letter `t` (`import unittest`, `## The layout`, `the structured state that`, `every uid it`,
+`the step-back of the fact`, `and the functional test`, ...). Root cause: in POSIX ERE, `\t` inside a
+bracket expression is not a tab escape — `[ \t]` is the class {space, backslash, t}. Re-run with
+`[[:blank:]]+$`: zero hits; the files were clean. No file bytes were affected: the false positives were
+diagnosed before any corrective edit, and the post-edit byte audit against the turn-start captures shows
+every file exactly as composed. N=1 (this entry).
+
+**Suspicion:** confusion face (bounded): a bad check pattern composed from an unverified mental model of
+the primitive's semantics (ERE `\t` assumed to be a tab), one churned identification call on its output,
+resolved via `cat -A` and the correct bracket class. Same class as the 2026-12-01 `_append_prose` entry
+(composition from an unverified mental model of the primitive's semantics). Error face absent: no tool
+error — `grep` returned honest counts for the pattern given. Corruption face absent: the byte-exact diffs
+against the `2026-12-01T023914Z` captures show the live files exactly as composed; no capture of a
+corrupted state exists because none was made.
+
+**Reconstruction:**
+- Date: 2026-12-01, 02:39–02:55 UTC (the anti-pattern strip turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree, turns 1–2, and
+  this turn; `src/` and `.opencode/` untracked)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: the 11 strip targets under `2026-12-01T023914Z`; this file under `2026-12-01T025551Z`
+  (captured at the moment the recording was due — after the strip, which had already been verified clean)
+
+**Status:** pending
+
+### 2026-12-01 — the `__init__.py` swap: a BUILD-log edit duplicated four lines — `oldString` consumed
+one line, the `newString` assumed six
+
+**What happened:** during the `api.py` → `__init__.py` swap turn, the edit to `.log/BUILD.md` that was meant
+to update the structure line (`src/data/{api.py, stale/{api,stale}.py}` → the `__init__` form) was composed
+with a one-line `oldString` but a `newString` that re-included the five following lines of the log entry,
+on the unverified assumption that the edit consumed the whole paragraph. The harness applied the edit
+literally: the one line was replaced, the five following lines stayed, and the result was a log entry with
+four duplicated lines (52–55). Caught immediately on the read-back after the edit; the residue was removed
+with a second edit anchored on the duplicated tail. No other file was affected; the turn's other edits
+(README, the file swap) verified clean against the `2026-12-01T120435Z` captures. N=1 (this entry).
+
+**Suspicion:** confusion face (bounded): one wrong edit, caught on read-back, fixed with one corrective
+edit — no retries, no shell fallback. Root cause: the edit composed from an unverified mental model of the
+primitive's semantics (assumed the match consumed the paragraph; the tool consumes exactly the `oldString`).
+Same class as the 2026-12-01 `_append_prose` and `grep '[ \t]'` entries. Error face absent: no tool error —
+the edit succeeded as specified. Corruption face absent: the byte audit against the turn-start captures
+shows every other file exactly as composed; the BUILD.md residue was my own composed bytes, read back and
+removed in the same turn.
+
+**Reconstruction:**
+- Date: 2026-12-01, 12:04–12:08 UTC (the `api.py` → `__init__.py` swap turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree through the
+  step-by-step structure turns; `src/` and `.opencode/` untracked)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `src/data/api.py`, `src/data/stale/api.py`, `src/README.md`, `data/DATA.md`, `.log/BUILD.md`
+  under `2026-12-01T120435Z`; this file under `2026-12-01T120816Z`
+
+**Status:** pending
+
+### 2026-12-01 — the housekeeping turn: the verification command broke on a `diff` exit code — `diff` exits
+1 on the difference I had just introduced, the `&&` chain stopped, and the suite ran from the wrong directory
+
+**What happened:** verifying the housekeeping edits (the BUILD process-architecture insertion; the DATA.md
+stale-path fix), the check chained `diff A B && ... && cd src && python3 -m unittest ...`. The `diff` correctly
+reported the one-line DATA.md difference and exited 1; the `&&` chain then stopped, so the `cd src` never ran
+and the `python3 -m unittest tests.*` ran from the workspace root — where `tests` is not importable — and
+reported a false "Ran 3 tests ... FAILED (errors=3)". A `| tail` pipe also masked the real unittest exit code.
+Root cause: the verification composed from an unverified mental model of the primitive's semantics (assumed
+`diff` in the chain would exit 0; the shell stops the `&&` chain on the first non-zero exit). Re-run from
+`src/` with a clean command: 16/16 OK. The file edits were correct throughout — the defect was in the
+verification script, not the edits; the BUILD insertion and the DATA.md one-line fix both verified clean
+against the `2026-12-01T125730Z` captures. N=1.
+
+**Suspicion:** confusion face (bounded): one bad verification script, caught on the false "FAILED" output,
+resolved by re-running from the correct directory. The fourth occurrence this session of the same class
+(composition from an unverified mental model of the primitive's semantics). Error face absent: no tool error.
+Corruption face absent: the byte audits against the captures show both edited files exactly as composed; the
+broken command touched no file bytes.
+
+**Reconstruction:**
+- Date: 2026-12-01, 12:57–13:04 UTC (the housekeeping + BUILD meta-framing turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree through the
+  process-architecture turns; `src/` and `.opencode/` untracked)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `.log/BUILD.md` and `data/DATA.md` under `2026-12-01T125730Z`; this file under `2026-12-01T130417Z`
+
+**Status:** pending
+
+### 2026-12-01 — the DATA API contract turn: the verification chain broke on a `grep -c` exit code — the
+"zero removed lines" check exited 1 on the very zero it counted, so the `&&` chain stopped
+
+**What happened:** verifying that the `## API` section was a pure append to `data/DATA.md`, the check ran
+`diff capture live | grep -c '^<'` to count removed lines. The count was the expected 0 (a pure append),
+but `grep -c` exits 1 when its count is 0, so the `&&` chain stopped before the remaining checks (the
+endpoint list, the section read-back). Re-run as separate commands: 0 removed lines, 9 endpoints, the
+section reads clean. The one edit of the turn (the `## API` section) was correct and verified byte-clean
+against the `2026-12-01T141609Z` capture. N=1.
+
+**Suspicion:** confusion face (bounded): one bad verification chain, caught on the non-zero exit, resolved
+by re-running the checks as separate commands. Fifth occurrence this session of the same class (composition
+from an unverified mental model of a shell primitive's exit semantics — the `grep '[ \t]'` entry, the
+BUILD-edit duplication, the `diff`-exit-code entry). Error face absent: no tool error; the shell behaved as
+specified. Corruption face absent: the broken chain touched no file bytes; the edit verified byte-clean.
+
+**Reconstruction:**
+- Date: 2026-12-01, 14:16–14:25 UTC (the DATA API contract turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree through the
+  process-architecture turns; `src/` and `.opencode/` untracked)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `data/DATA.md` under `2026-12-01T141609Z`; this file under `2026-12-01T142542Z`
+
+**Status:** pending
+
+### 2026-12-01 — the file-tree turn: the width check used `awk`'s global `NR` instead of per-file `FNR` —
+line numbers ran past the file's end, re-run before use
+
+**What happened:** in the final hygiene check of the file-tree turn (the DATA contract rework — the `audit`
+rework, the types moved under `reasoning` — plus the full stub tree, the two skill files, and the mocks), the
+over-120-column check ran `awk 'length > 120 {print FILENAME":"NR…}'` over the two skill files and DATA.md.
+`NR` is the global record counter across all input files, not per-file; DATA.md's reported line numbers were
+offset by the two skills' combined line count and ran past the file's end (129/143/145/321/328). Re-run with
+`FNR` (per-file): the over-120 lines are 19/33/35 (the pre-existing schema table rows — tables may overflow)
+and 211 (the new audit description, wrapped) / 218 (the audit's throws table row — may overflow). The
+misleading numbers were not used to reach a conclusion: the follow-up re-ran the check first. Same turn, the
+`py_compile` syntax check left `__pycache__/` trees that a later `grep` matched as binary noise; removed
+(git-ignored). No file bytes were affected: the check touched no file; the turn's edits verified clean against
+the `2026-12-01T194352Z` capture. N=1 (this entry).
+
+**Suspicion:** confusion face (bounded): one check composed from an unverified mental model of the primitive's
+semantics (assumed `awk`'s `NR` was per-file; it is global across files), caught on the implausible line
+numbers and re-run with `FNR` before any use. Same class as the 2026-12-01 strip / `grep '[ \t]'` and the
+DATA-contract `grep -c` entries (composition from an unverified mental model of a shell primitive's semantics).
+Error face absent: no tool error — awk reported honest (if mis-scoped) counts. Corruption face absent: the
+check touched no file bytes; the turn's edits verified byte-clean against the capture.
+
+**Reconstruction:**
+- Date: 2026-12-01, ~19:43–19:55 UTC (the file-tree + skill + DATA-rework turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree + this turn's tree;
+  `src/` and `.opencode/` untracked)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: `data/DATA.md` under `2026-12-01T194352Z`; this file under `2026-12-01T195515Z`
+
+**Status:** pending
+
+### 2026-12-01 — the template-contract turn: the capture check used a plain `ls` that hides dotfiles, so three
+created captures read as missing and were duplicated; the dedupe check's `set --` mis-built its paths
+
+**What happened:** the turn's pre-edit capture loop copied nine files to `incidents/captures/` with path-derived
+names; the three skill targets derived dot-leading names (`.opencode_skills_*`). The loop's own `ls | grep | wc -l`
+check reported 6 — a plain `ls` does not list dotfiles — and I concluded three captures were missing, then
+re-captured them under non-dot names (`skill_*`). The dedupe check that followed was itself defective:
+`for pair in "data skill_data" ...; set -- $pair; cmp ... skill_${2} ...` built `skill_skill_data-…`
+(double prefix), so every pair reported DIFFER. The byte adjudication (direct `cmp` on the real names): all three
+pairs byte-identical (exit 0); the path-derived dot-named copies are the protocol-canonical set (capture named
+after the target's path) and were kept, the `skill_*` duplicates removed. Separately, a `__pycache__` count
+(2 remain → 3 found) swung between two commands run in parallel that both wrote those trees — resolved on
+re-clean. No target file bytes were affected: every edit of the turn verified clean against the
+`2026-12-01T205334Z` captures (the diff used the `skill_*` names — byte-identical to the kept copies). N=1
+(this entry).
+
+**Suspicion:** confusion face (bounded): two verification checks composed from an unverified mental model of the
+primitives' semantics — assumed `ls` lists everything (it hides dotfiles), and the `set --` pair expansion
+mis-built the comparison path — each caught on an anomalous output (the count of 6; the sizes agreeing while
+cmp failed) and resolved at the byte level before any conclusion was used. Same class as the 2026-12-01 awk-`NR`
+entry. Error face absent: no tool error. Corruption face absent: the byte audits against the captures show
+every edited file exactly as composed.
+
+**Reconstruction:**
+- Date: 2026-12-01, ~20:53–21:03 UTC (the template-contract + incidents-skill redo turn)
+- Session: `ses_dd13a01f4ffeGQH3EKU32WXT5H` (this session; the newest in `session_v2`)
+- Branch: `pr-reporting` — HEAD `d9a8c0e4ed` (uncommitted: the reset-build working tree + this turn's edits;
+  `src/` and `.opencode/` untracked)
+- Trace DB: `~/.local/share/opencode/opencode.db` (the tool spans in `session_message`)
+- Host: `binary/opencode_2.2.5_old` (re-elected and verified at session start)
+- Captures: the nine edit targets under `2026-12-01T205334Z` (the three skills under their path-derived
+  dot-named files); this file under `2026-12-01T210254Z`
+
+**Status:** pending

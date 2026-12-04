@@ -25,7 +25,7 @@ The roles:
 ## The loop
 
 Director-owned and self-improving: each round refines the clue set to reduce false positives in the candidate body; the
-OPTIMAL DATA POPULATION is determined after the loop. Per round, in order:
+OPTIMAL data candidate population is determined after the loop. Per round, in order:
 
 [the loop process]
 

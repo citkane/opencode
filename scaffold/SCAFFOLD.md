@@ -13,7 +13,7 @@ it into structured data to be loaded into (read from) the production stage.
 
 ## Dependency loading
 
-DATA is a common dependency and a bridge to PRODUCTION. DATA MUST be read first for all stages.
+The data a bridge to PRODUCTION. API MUST be read first for all stages.
 
 Dependencies relate to the current build state, and the corresponding stage file MUST be read with this document:
 1) EXTRACTION

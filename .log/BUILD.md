@@ -1,26 +1,6 @@
 # BUILD — the build record (the pr-reporting scope)
 
-## The log
-
-### Build state
-
-- the AUDIT: pre-existing seed documents to be audited for consistency and improved.
-  Constraint (user, 2026-11-30): git history is stale and is not a reference for the audit; the
-  references are the working tree, the documents, and the branch state read via git show per AGENTS.
-  An intent question that history would have answered goes to the user.
-
-- the BUILD:  Build to be started after the audit.
-
-- the WHOLE — not yet resolved. To be audited and made complete after the build.
-
-### Run state
-
-- The ETL data is at genesis: data.sqlite is schema-only; the population candidates are determined by the loop, and
-  the ETL pipeline begins.
-- Host: opencode_2.2.5_old (pre-PR, dev @ 885df74024) elected at session start 2026-11-30T18:36Z. binary/ holds the
-  old host only; the post-PR host is unbuilt.
-
-### Log
+## The log - Use the `dogfood-closeout-classification` skill to record process state in this section.
 
 ## The meta-framing
 
@@ -28,11 +8,32 @@ The design (the WHOLE) owns and subsumes the plans. It is the governing constrai
 
 The implementation is a multi-turn process that does NOT have to be consistent at the unit/group level at each step.
 
-The plans are PARTS of the whole design. A single plan may remain internally inconsistent until the WHOLE is resolved
-Consistency convergence is the end goal.
+The plans are PARTS of the whole design. A single plan implementation may remain internally inconsistent until the
+WHOLE is resolved. Consistency convergence is the end goal.
 
 "stage N leaves X inconsistent; stage M resolves it" is held in context as a meta-fact, and logged to BUILD at 
 evaluatative intervals as defined by protocol (AGENTS).
+
+### The process architecture
+
+The build is contract-first. Before code, the HOW is resolved by writing the contract — the domain's endpoints,
+their form, and the input/output shapes — into DATA. DATA is the single home of the contract; the code and the
+tests both fulfil it.
+
+The domain is a DDD structure of two parts. The units are the trivial, composable parts — small, one thing, pure,
+no side effects. The compositions are the contractual endpoints that assemble them — the API, realized in the
+package's `__init__.py` at its highest level, and decomposed in a sane fashion down the domain hierarchy. The Law of 
+Demeter holds at the seam, the units carry the pure logic.
+
+A functional test is concerned only with the contract made executable at the outer boundary: input in, expected
+output out. It tests the composition, it does not build it — the inner seams belong to the unit tests.
+
+The principle: do the expensive reasoning — the composition and its contract — before writing the code that may need
+to be re-implemented as the build evolves. The units SHOULD be simple and do only one thing, so they may written
+directly at implementation.
+
+This is the working model; the implementation may be refined at a logical step-back point, when the WHOLE is clearer.
+Reference: [NHSBSA Digital Playbook — Clean code](https://nhsbsa.github.io/nhsbsa-digital-playbook/development/coding-clean-code/)
 
 ### **Bearing, not for loading:**
 the top-level coordination lives in the user directory `~/.opencode/plan/opencode/edit-contract/` 
@@ -86,8 +87,8 @@ prompt, a report, reasoning over a report — and whatever else may emerge. Many
   is in flight and is created at genesis. The prose that it contains is linked to the data UID of the unit/group that it
   derives from, so deleting the prose will result in the purge of the chain of of connected decisions from the database
   and other REASONING files. At this point of deletion, the deleted prose is copied to database as a frozen audit artifact,
-  and it, and all of its shadow is flagged as stale. Any future data deivations are thus frsh and true, based only on
-  trustworthy data driven conclusions.
+  and it and all of its descendants are flagged as stale. Any future data derivations are thus fresh and true, based
+  only on trustworthy data driven conclusions.
 
 - Database — data.sqlite: gitignored; schema-only at genesis; the mutable structured state; ground truth for
   the data driven decisions. The schema is a DAG forest. DATA connects data across all domains by the schema. 
@@ -115,7 +116,7 @@ is state — acquired at runtime from the user into the DB.
 The REASONING prose knows where its supporting facts are (the pointers are first-class data).
 Discard the prose → the facts it carried are marked STALE, not deleted (stale data is the footprint of the
 previous reasoning; valuable meta-information for re-architecting). A step-back is then: discard prose → mark the facts
-stale → follow the pointers, traversing to closure (transitive: fact → claim → dependent claim) → the affected whole is
+stale → follow the child edges, traversing to the descendant closure (node → descendant → leaf) → the affected whole is
 audited → re-reason fresh over the (rebuilt) DB. This replaces hunt-and-hand-clean with discard-and-re-derive.
 
 ### Lifecycle split
@@ -130,25 +131,26 @@ from the template. Template tracked, instance untracked. At genesis the fluid st
 
 ### The whole-system stale/pointer graph
 
-The re-derivation safety property, whole-system: the reasoning↔fact dependency is explicit data, so a step-back's
-affected whole is computed by traversal, not recollected. Every domain exercises it; the full census of the decision
+The re-derivation safety property, whole-system: the reasoning↔decision dependency is explicit data, so a
+step-back's affected whole is computed by traversal, not recollected. Every domain exercises it; the full census of the decision
 items is this convergence stage.
 
 - the decision registry (the node table) — the union of every domain's decision items; every structured decision item
-  is a row. Columns: `uid` (the node; the essential coupler) · `domain` · `kind` (the item's kind within the domain) ·
+  is a row. Columns: `uid` (the node; the essential coupler — one global sequence) · `domain` · `section` ·
   `stale` (active / stale; stale is kept, never deleted — the footprint of the previous reasoning) · `created` ·
-  `superseded_by`. The stale flag lives here, one place; a domain read joins to it (`stale = false`); "flag the whole
-  shadow from any UID" is one traversal landing in one column.
-- the pointer edge table (the interdependency map) — the stored pointer (first-class, extractable, not free text); the
-  traversal walks it. Columns: `from_uid` · `to_ref` (a typed ref: uid / BD code / face code / anchor) · `relation`
-  (part-of / depends-on / derived-from).
+  `superseded_by`. The stale flag lives here, one place; a domain read joins to it (`stale = false`); "flag all
+  descendants from any UID" is one traversal landing in one column.
+- the pointer edge table (the derivation DAG) — one row per direct parent → child edge (the child is built on the
+  parent); reachability is derived by query, never stored. Columns: `parent_uid` · `relation` (part-of / depends-on /
+  derived-from) · `child_uid` / `child_symbol` + `symbol_kind` (the leaf ref: uid / BD code / face code / anchor).
+  Stale propagates parent → child; a step-back flags a node and its descendants, never its ancestors.
 - the stale rule — the commit writes the active item (`stale = false`); the superseded item is kept `stale = true`
   (write active, keep the prior, never delete).
 - the read — scoped to `stale = false`; the stale items are absent from the read set (kept, user-eyes-only).
-- the traversal — a stale node propagates to closure over the pointer edges (what it points at, and what they point
-  at, transitively); the affected whole is the closure.
-- the step-back — delete a UID from REASONING (the ephemeral control point) → the node is flagged stale → the closure
-  is flagged (the DB) → the dependent REASONING prose in every domain is deleted.
+- the traversal — a step-back flags the node and its descendants (follow the child edges to the leaves); the affected
+  whole is that descendant set.
+- the step-back — delete a decision UID from REASONING (the ephemeral control point) → the node and its descendants
+  are flagged stale (the DB) → the descendant REASONING prose in every domain is deleted.
 
 ## The plan (the EXTRACTION implementation, staged)
 
@@ -266,8 +268,7 @@ ETL and production pipeline. The report gets stored in the database associated w
 mechanism can invalidate the verdict while leaving the evidence intact. Stale verdict will thus move an incident back
 to a pending status, ready to be re-evaluated.
 
-Both incident (pending) and verdict (analysed) must be represented in REASONING and be subject of the "stale"
-mechanism.
+Both the report and the investigation are represented in REASONING; a step-back flags a node and its descendants stale.
 
 ### Stage 2 — the schema
 
